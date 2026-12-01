@@ -1,0 +1,9 @@
+# Response headers Cloudflare Pages attaches to this site.
+# Path pattern on its own line, then each header indented beneath it.
+# Reference: https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()

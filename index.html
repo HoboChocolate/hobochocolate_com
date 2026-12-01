@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>hobochocolate — small things, built by hand</title>
+<meta name="description" content="Projects, experiments and notes from someone learning to build software the slow way.">
+<link rel="canonical" href="https://hobochocolate.com/">
+
+<!-- How the site looks when someone pastes the link somewhere.
+     Add og:image later once you have a screenshot at /og.png (1200x630). -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hobochocolate.com/">
+<meta property="og:title" content="hobochocolate">
+<meta property="og:description" content="Small programs, mostly in Python, mostly for people I know.">
+
+<!-- Favicon: inline so there's no extra file to deploy -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1A12'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23C9A227'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23C9A227'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="topbar__mark" href="/">hobochocolate</a>
+    <nav class="topbar__links">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============
+       Swap the blurb for your own two lines. Keep it short. -->
+  <section class="hero">
+    <h1 class="hero__name"><span>hobo</span><span>chocolate</span></h1>
+    <div class="hero__rule"></div>
+    <p class="hero__blurb">
+      I build small programs, mostly in Python, mostly for people I know.
+      <em>This is where they live, along with notes on what broke along the way.</em>
+    </p>
+    <a class="button" href="#projects">See the projects</a>
+  </section>
+
+  <!-- ============ PROJECTS ============
+       Each segment: point href at the repo or a detail page.
+       Rewrite the descriptions in your own words — these are placeholders. -->
+  <section class="bar-section" id="projects">
+
+    <div class="section-head">
+      <h2>What I've been making</h2>
+      <p>One new thing most weeks. Some of them work.</p>
+    </div>
+
+    <div class="bar">
+
+      <a class="segment" href="#">
+        <h3>Kringle Blocks</h3>
+        <p>A block-stacking puzzle game written in Python. Designed at the kitchen table with a very demanding playtester.</p>
+        <div class="segment__meta">Python</div>
+      </a>
+
+      <a class="segment" href="#">
+        <h3>Metals Tracker</h3>
+        <p>A desktop app for keeping an eye on precious metal prices, with a tidy little dashboard of what I'm watching.</p>
+        <div class="segment__meta">Python &nbsp;&middot;&nbsp; Desktop</div>
+      </a>
+
+      <a class="segment" href="#">
+        <h3>Working through CS50</h3>
+        <p>Harvard's intro course, taken slowly and in public. Problem sets, solutions, and the parts I had to watch twice.</p>
+        <div class="segment__meta">In progress</div>
+      </a>
+
+      <div class="segment segment--open">
+        <p>There's room on the bar. Something new usually turns up here on a Sunday.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ ABOUT + CONTACT ============ -->
+  <section class="closing">
+
+    <div id="about">
+      <h2>About</h2>
+      <p>
+        I'm a self-taught programmer working through the fundamentals properly
+        for the first time — Python, a bit of C, and whatever a project
+        demands once it's underway.
+      </p>
+      <p>
+        Most of what's here started as something my kids wanted to play with,
+        or a problem I got tired of solving by hand. I write everything by
+        hand, including this page.
+      </p>
+    </div>
+
+    <div id="contact">
+      <h2>Get in touch</h2>
+      <p>Happy to talk about any of it.</p>
+      <a class="contact-link" href="mailto:hello@hobochocolate.com">hello@hobochocolate.com</a>
+    </div>
+
+  </section>
+
+  <footer>
+    <span>&copy; 2026 hobochocolate</span>
+    <span>Built by hand. No frameworks, no trackers.</span>
+  </footer>
+
+</div>
+
+</body>
+</html>

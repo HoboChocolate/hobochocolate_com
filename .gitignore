@@ -1,0 +1,9 @@
+# editor + OS noise
+*~
+.*.swp
+.vscode/
+.idea/
+.DS_Store
+
+# local notes you don't want published
+notes/
