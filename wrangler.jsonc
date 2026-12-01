@@ -1,0 +1,22 @@
+{
+  // Cloudflare Workers config for hobochocolate.com
+  // Docs: https://developers.cloudflare.com/workers/static-assets/
+
+  "name": "hobochocolate-com",
+
+  // Pins the Workers runtime behaviour to how it worked on this date,
+  // so a future runtime change can't silently alter the site.
+  "compatibility_date": "2026-12-01",
+
+  "assets": {
+    // Only what's in here gets published. README, this file and
+    // .gitignore live outside it and stay private.
+    "directory": "./public/",
+
+    // Serve 404.html instead of the default Cloudflare error page.
+    "not_found_handling": "404-page",
+
+    // /about and /about/ both resolve to /about.html
+    "html_handling": "auto-trailing-slash"
+  }
+}
