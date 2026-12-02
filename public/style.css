@@ -204,6 +204,19 @@ a{ color:inherit; }
   max-width:38ch;
 }
 
+/* a screenshot at the top of a project segment, set into the chocolate */
+.segment__shot{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:684 / 500;     /* both screenshots are cropped to this shape */
+  object-fit:cover;
+  object-position:top;
+  margin-bottom:1.25rem;
+  border-radius:2px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.5), 0 .5rem 1rem rgba(0,0,0,.35);
+}
+
 .segment__meta{
   margin-top:1.25rem;
   font-size:.8125rem;
