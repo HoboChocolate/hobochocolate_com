@@ -1,51 +1,116 @@
 /* ==========================================================
    hobochocolate.com
    Shared by index.html and 404.html. No frameworks. Edit anything.
+
+   The page runs from dark to light: a cocoa "zone" at the top
+   that fades out to nothing, over a pale paper background.
+   Text colour is set per zone, not per element — see
+   .zone--dark and .zone--paper below.
    ========================================================== */
 
 :root{
-  --cocoa:       #2A1A12;  /* page background — roasted, not black */
-  --cocoa-deep:  #180D07;  /* the channels between chocolate segments */
-  --cocoa-light: #3A2418;  /* top of a segment, where light hits */
-  --milk:        #F0E4D4;  /* main text */
-  --chalk:       #B5A08E;  /* secondary text */
-  --foil:        #C9A227;  /* wrapper foil — used sparingly, on purpose */
+  /* the dark end */
+  --cocoa-top:   #2B1810;  /* deepest, behind the name */
+  --cocoa-mid:   #41281A;  /* body of the dark zone */
+  --cocoa-deep:  #1F0F08;  /* channels between chocolate segments */
+  --cocoa-light: #6B4630;  /* top of a segment, where light hits */
+  --cocoa-shade: #3B2310;  /* bottom of a segment, where it falls away */
 
-  --measure: 62ch;         /* comfortable reading width */
+  /* the light end */
+  --paper:       #FAF6F0;  /* near-white, faintly warm */
+  --paper-warm:  #F1E8DC;  /* raised panels on paper */
+  --paper-edge:  #E2D5C4;  /* hairlines on paper */
+
+  /* text */
+  --milk:        #F4EAE0;  /* main text on cocoa */
+  --chalk:       #BCA794;  /* secondary text on cocoa */
+  --ink:         #2A1A12;  /* main text on paper */
+  --ink-soft:    #6B5848;  /* secondary text on paper */
+
+  /* the one accent */
+  --foil:        #C9A227;  /* gold, on dark */
+  --foil-deep:   #8A6E12;  /* gold that stays legible on paper */
+
+  --measure: 62ch;
   --edge: clamp(1.25rem, 5vw, 5rem);
+  --radius: 14px;
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
 
-html{ scroll-behavior:smooth; }
+html{
+  scroll-behavior:smooth;
+  color-scheme:light;
+}
 
 body{
   margin:0;
-  background:var(--cocoa);
-  /* faint vignette so the brown reads as a surface, not a flat fill */
-  background-image:
-    radial-gradient(120% 90% at 15% -10%, rgba(240,228,212,.07), transparent 60%),
-    radial-gradient(90% 70% at 100% 100%, rgba(0,0,0,.35), transparent 55%);
-  background-attachment:fixed;
-  color:var(--milk);
+  background:var(--paper);
+  color:var(--ink);
   font-family:"Archivo", system-ui, sans-serif;
   font-size:clamp(1rem, .95rem + .25vw, 1.125rem);
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* a whisper of grain, so the paper end isn't a dead flat white */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 a{ color:inherit; }
 
-/* Keyboard users must always be able to see where they are */
 :focus-visible{
-  outline:2px solid var(--foil);
+  outline:2px solid currentColor;
   outline-offset:3px;
+  border-radius:2px;
 }
 
 .wrap{
   max-width:72rem;
   margin:0 auto;
   padding-inline:var(--edge);
+  position:relative;
+  z-index:1;
+}
+
+/* anchors shouldn't land flush against the top of the window */
+[id]{ scroll-margin-top:2.5rem; }
+
+/* ==========================================================
+   the two zones
+   ========================================================== */
+
+/* Everything dark lives in here. The gradient's last stop is
+   fully transparent, so the bottom of this block dissolves into
+   the paper background rather than ending on an edge. */
+.zone--dark{
+  position:relative;
+  padding-bottom:clamp(7rem, 16vh, 12rem);
+  color:var(--milk);
+  background:
+    radial-gradient(90% 60% at 12% 0%, rgba(255,232,200,.10), transparent 60%),
+    linear-gradient(
+      180deg,
+      var(--cocoa-top)       0%,
+      var(--cocoa-mid)      42%,
+      rgba(90,58,38,.78)    72%,
+      rgba(140,100,70,.34)  88%,
+      rgba(180,140,105,0)  100%
+    );
+}
+
+.zone--paper{
+  position:relative;
+  color:var(--ink);
+  padding-top:clamp(1rem, 4vh, 3rem);
 }
 
 /* ---------- top bar ---------- */
@@ -56,7 +121,7 @@ a{ color:inherit; }
   justify-content:space-between;
   gap:1rem;
   padding-block:1.5rem;
-  border-bottom:1px solid rgba(240,228,212,.12);
+  border-bottom:1px solid rgba(244,234,224,.14);
 }
 
 .topbar__mark{
@@ -70,7 +135,8 @@ a{ color:inherit; }
 
 .topbar__links{
   display:flex;
-  gap:1.5rem;
+  flex-wrap:wrap;
+  gap:1.25rem;
   font-size:.9375rem;
   color:var(--chalk);
 }
@@ -79,6 +145,7 @@ a{ color:inherit; }
   text-decoration:none;
   padding-bottom:2px;
   border-bottom:1px solid transparent;
+  transition:color .15s ease, border-color .15s ease;
 }
 .topbar__links a:hover{ color:var(--milk); border-bottom-color:var(--foil); }
 
@@ -94,12 +161,11 @@ a{ color:inherit; }
   font-weight:900;
   font-size:clamp(3.25rem, 13vw, 9.5rem);
   line-height:.88;
-  letter-spacing:-.025em;
+  letter-spacing:-.03em;
   margin:0;
 }
 .hero__name span{ display:block; }
 
-/* the one piece of foil on the page */
 .hero__rule{
   width:5.5rem;
   height:3px;
@@ -112,6 +178,7 @@ a{ color:inherit; }
   font-size:clamp(1.125rem, 1rem + .6vw, 1.5rem);
   line-height:1.5;
   margin:0 0 2.5rem;
+  text-wrap:pretty;
 }
 .hero__blurb em{
   font-style:normal;
@@ -127,13 +194,12 @@ a{ color:inherit; }
   background:var(--milk);
   text-decoration:none;
   padding:.8rem 1.4rem;
-  border-radius:2px;
+  border-radius:999px;
+  transition:background .15s ease, transform .15s ease;
 }
-.button:hover{ background:var(--foil); }
+.button:hover{ background:var(--foil); transform:translateY(-1px); }
 
-/* ---------- the bar: projects as chocolate segments ---------- */
-
-.bar-section{ padding-block:clamp(2rem,6vh,4rem) clamp(4rem,10vh,7rem); }
+/* ---------- section headings ---------- */
 
 .section-head{
   display:flex;
@@ -150,26 +216,32 @@ a{ color:inherit; }
   font-weight:700;
   font-size:clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
   line-height:1.1;
+  letter-spacing:-.015em;
   margin:0;
+  text-wrap:balance;
 }
 
 .section-head p{
   margin:0;
-  color:var(--chalk);
   font-size:.9375rem;
   max-width:34ch;
 }
 
-/* The bar itself. The dark background shows through the gaps,
-   so the segments read as one moulded slab rather than loose cards. */
+.zone--dark .section-head p{ color:var(--chalk); }
+.zone--paper .section-head p{ color:var(--ink-soft); }
+
+/* ---------- the bar: projects as chocolate segments ---------- */
+
+.bar-section{ padding-block:clamp(2rem,6vh,4rem) 0; }
+
 .bar{
   display:grid;
   grid-template-columns:repeat(2, 1fr);
   gap:5px;
   background:var(--cocoa-deep);
   padding:5px;
-  border-radius:4px;
-  box-shadow:0 1.5rem 3rem rgba(0,0,0,.4);
+  border-radius:var(--radius);
+  box-shadow:0 2rem 4rem rgba(20,8,2,.5);
 }
 
 .segment{
@@ -179,13 +251,18 @@ a{ color:inherit; }
   min-height:13rem;
   text-decoration:none;
   color:inherit;
-  background:linear-gradient(158deg, var(--cocoa-light), #241509);
-  /* the moulded edge: light catches the top-left, shadow pools bottom-right */
+  background:linear-gradient(158deg, var(--cocoa-light), var(--cocoa-shade));
   box-shadow:
-    inset 2px 2px 0 rgba(240,228,212,.08),
-    inset -2px -2px 0 rgba(0,0,0,.4);
+    inset 2px 2px 0 rgba(244,234,224,.09),
+    inset -2px -2px 0 rgba(0,0,0,.42);
   transition:transform .18s ease, box-shadow .18s ease;
 }
+
+/* soften only the outer four corners of the slab */
+.bar > :first-child{ border-radius:calc(var(--radius) - 5px) 0 0 0; }
+.bar > :nth-child(2){ border-radius:0 calc(var(--radius) - 5px) 0 0; }
+.bar > :nth-last-child(2){ border-radius:0 0 0 calc(var(--radius) - 5px); }
+.bar > :last-child{ border-radius:0 0 calc(var(--radius) - 5px) 0; }
 
 .segment h3{
   font-family:"Fraunces", Georgia, serif;
@@ -204,49 +281,113 @@ a{ color:inherit; }
   max-width:38ch;
 }
 
-/* a screenshot at the top of a project segment, set into the chocolate */
 .segment__shot{
   display:block;
   width:100%;
   height:auto;
-  aspect-ratio:684 / 500;     /* both screenshots are cropped to this shape */
+  aspect-ratio:684 / 500;
   object-fit:cover;
   object-position:top;
   margin-bottom:1.25rem;
-  border-radius:2px;
+  border-radius:4px;
   box-shadow:0 0 0 1px rgba(0,0,0,.5), 0 .5rem 1rem rgba(0,0,0,.35);
 }
 
 .segment__meta{
   margin-top:1.25rem;
   font-size:.8125rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
   color:var(--foil);
 }
 
-/* a snapped-loose piece, on hover or keyboard focus */
 a.segment:hover,
 a.segment:focus-visible{
   transform:translateY(-4px);
   box-shadow:
-    inset 2px 2px 0 rgba(240,228,212,.14),
-    inset -2px -2px 0 rgba(0,0,0,.4),
+    inset 2px 2px 0 rgba(244,234,224,.16),
+    inset -2px -2px 0 rgba(0,0,0,.42),
     0 .75rem 1.5rem rgba(0,0,0,.45);
 }
 
-/* the empty square at the end of the bar */
 .segment--open{
   background:none;
-  box-shadow:inset 0 0 0 1px rgba(240,228,212,.1);
+  box-shadow:inset 0 0 0 1px rgba(244,234,224,.12);
   display:flex;
   align-items:center;
 }
 .segment--open p{ color:var(--chalk); }
 
+/* ==========================================================
+   animations
+   ========================================================== */
+
+.films{ padding-block:clamp(2rem,7vh,4.5rem) clamp(2rem,6vh,4rem); }
+
+.film{
+  background:var(--paper-warm);
+  border:1px solid var(--paper-edge);
+  border-radius:var(--radius);
+  padding:clamp(.65rem, 1.6vw, 1rem);
+  box-shadow:0 1rem 2.5rem rgba(90,58,38,.10);
+}
+
+.film__video{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  background:#000;
+  border-radius:calc(var(--radius) - 6px);
+}
+
+.film__caption{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:.35rem 1.5rem;
+  padding:1rem .5rem .35rem;
+}
+
+.film__caption h3{
+  font-family:"Fraunces", Georgia, serif;
+  font-variation-settings:"SOFT" 40, "WONK" 1;
+  font-weight:700;
+  font-size:1.375rem;
+  margin:0;
+}
+
+.film__meta{
+  font-size:.8125rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--foil-deep);
+}
+
+.film__note{
+  margin:.35rem .5rem 0;
+  padding:0 0 .5rem;
+  color:var(--ink-soft);
+  font-size:.9375rem;
+  max-width:52ch;
+}
+
+.films__more{
+  margin-top:1.25rem;
+  padding:1.25rem 1.5rem;
+  border:1px dashed var(--paper-edge);
+  border-radius:var(--radius);
+  color:var(--ink-soft);
+  font-size:.9375rem;
+}
+.films__more p{ margin:0; max-width:52ch; }
+
 /* ---------- about + contact ---------- */
 
 .closing{
   padding-block:clamp(3rem,8vh,5rem);
-  border-top:1px solid rgba(240,228,212,.12);
+  border-top:1px solid var(--paper-edge);
   display:grid;
   gap:clamp(2.5rem,6vw,5rem);
   grid-template-columns:1fr;
@@ -260,21 +401,22 @@ a.segment:focus-visible{
   margin:0 0 .85rem;
 }
 
-.closing p{ margin:0 0 1rem; max-width:var(--measure); }
+.closing p{ margin:0 0 1rem; max-width:var(--measure); text-wrap:pretty; }
 .closing p:last-child{ margin-bottom:0; }
 
 .contact-link{
   font-size:1.125rem;
   text-decoration:none;
-  border-bottom:2px solid var(--foil);
+  border-bottom:2px solid var(--foil-deep);
   padding-bottom:1px;
+  transition:color .15s ease;
 }
-.contact-link:hover{ color:var(--foil); }
+.contact-link:hover{ color:var(--foil-deep); }
 
 footer{
   padding-block:2rem 3rem;
-  border-top:1px solid rgba(240,228,212,.12);
-  color:var(--chalk);
+  border-top:1px solid var(--paper-edge);
+  color:var(--ink-soft);
   font-size:.875rem;
   display:flex;
   flex-wrap:wrap;
@@ -294,6 +436,11 @@ footer{
 @media (max-width:40rem){
   .bar{ grid-template-columns:1fr; }
   .segment{ min-height:0; }
+  /* one column: round the first and last segment only */
+  .bar > :first-child{ border-radius:calc(var(--radius) - 5px) calc(var(--radius) - 5px) 0 0; }
+  .bar > :nth-child(2){ border-radius:0; }
+  .bar > :nth-last-child(2){ border-radius:0; }
+  .bar > :last-child{ border-radius:0 0 calc(var(--radius) - 5px) calc(var(--radius) - 5px); }
   .topbar{ flex-direction:column; align-items:flex-start; gap:.75rem; }
 }
 
@@ -303,12 +450,35 @@ footer{
   html{ scroll-behavior:auto; }
   *{ transition:none !important; }
   a.segment:hover, a.segment:focus-visible{ transform:none; }
+  .button:hover{ transform:none; }
 }
 
 /* ---------- the not-found page ---------- */
 
+/* 404 is short, so it keeps the dark zone all the way down —
+   no fade to paper, or the footer would disappear into it */
+.zone--dark.zone--full{
+  min-height:100vh;
+  padding-bottom:0;
+  display:flex;
+  flex-direction:column;
+  background:
+    radial-gradient(90% 60% at 12% 0%, rgba(255,232,200,.10), transparent 60%),
+    linear-gradient(180deg, var(--cocoa-top) 0%, var(--cocoa-mid) 70%, #4C301F 100%);
+}
+.zone--dark.zone--full > .wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.zone--dark.zone--full footer{
+  margin-top:auto;
+  border-top-color:rgba(244,234,224,.14);
+  color:var(--chalk);
+}
+
 .lost{
-  min-height:70vh;
+  flex:1;
   display:flex;
   flex-direction:column;
   justify-content:center;
