@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Metals Tracker — hobochocolate</title>
+<meta name="description" content="A small Python desktop app showing live spot prices for gold, silver, platinum and palladium, with dark and light themes.">
+<link rel="canonical" href="https://hobochocolate.com/metals-tracker">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobochocolate.com/metals-tracker">
+<meta property="og:title" content="Metals Tracker">
+<meta property="og:description" content="Live spot prices for gold, silver, platinum and palladium, in a tidy desktop window.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1A12'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23C9A227'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23C9A227'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="zone zone--dark">
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="topbar__mark" href="/">hobochocolate</a>
+      <nav class="topbar__links">
+        <a href="/#projects">Projects</a>
+        <a href="/#animations">Animations</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <a class="project-hero__back" href="/#projects">&larr; All projects</a>
+      <h1>Metals Tracker</h1>
+      <p class="project-hero__blurb">
+        A small desktop app showing live spot prices for gold, silver, platinum
+        and palladium in a clean window, with dark and light themes. No account,
+        no API key, nothing to install beyond Python.
+      </p>
+      <div class="project-hero__links">
+        <a class="source-link" href="https://github.com/HoboChocolate/precious-metals-tracker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.4 4.6 12l4.6 4.6-1.4 1.4L1.8 12 7.8 6zm5.6 0L19.4 12l-4.6 4.6 1.4 1.4L22.2 12 16.2 6z"/></svg>
+          Source on GitHub
+        </a>
+        <span class="project-hero__tags">Python &nbsp;&middot;&nbsp; tkinter &nbsp;&middot;&nbsp; MIT</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="zone zone--paper">
+  <div class="wrap">
+
+    <article class="prose">
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/metals-dark.png" width="520" height="728" loading="lazy"
+               alt="Metals Tracker in its dark theme, showing gold, silver, platinum and palladium prices with change arrows">
+          <figcaption>Dark theme.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/metals-light.png" width="520" height="728" loading="lazy"
+               alt="The same window in its light theme">
+          <figcaption>Light theme.</figcaption>
+        </figure>
+      </div>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>Live prices for gold, silver, platinum and palladium</li>
+        <li>19 currencies, from dollars to euros, pounds, yen, rupees and rand</li>
+        <li>Prices per troy ounce, gram, kilogram or pound</li>
+        <li>Change since the last reading, with an arrow, an amount and a percentage</li>
+        <li>Enter how many ounces of each metal you hold and see what the pile is worth</li>
+        <li>Remembers theme, currency, unit, refresh rate and holdings between runs</li>
+        <li>Auto-refresh every 1, 5, 15, 30 or 60 minutes</li>
+        <li>One file, no third-party packages</li>
+      </ul>
+
+      <h2>How it works</h2>
+      <p>
+        Prices come from <a href="https://gold-api.com">gold-api.com</a>, over a
+        free public endpoint that needs no key. Adding a currency code to the URL
+        makes the service do the conversion and hand back the right symbol too.
+        Fetching runs on a background thread and passes results to the window
+        through a queue, so nothing freezes while it waits on the network, and
+        each refresh pauses briefly between requests to stay friendly to a free
+        service.
+      </p>
+      <p>
+        Prices always arrive per troy ounce, so switching units is instant —
+        that's arithmetic on a number already in hand, not another request. The
+        whole window is drawn on a tkinter canvas, which is what lets the
+        gradient sit behind everything, with the real dropdowns and buttons on
+        top of it.
+      </p>
+      <p>
+        Settings live in a small JSON file under
+        <code>~/.config/metals-tracker/</code>. Delete it to start fresh. If it's
+        missing or damaged the app shrugs and uses the defaults.
+      </p>
+
+      <h2>Running it</h2>
+      <p>Python 3 with tkinter, and an internet connection. Then:</p>
+      <pre><code>python3 metals.py</code></pre>
+      <p>
+        On Debian, Ubuntu or Linux Mint,
+        <code>sudo apt install python3-tk</code> fixes a missing tkinter.
+        Developed and tested on Linux Mint.
+      </p>
+
+      <h2>Data source and disclaimer</h2>
+      <p>
+        Prices come from <a href="https://gold-api.com">gold-api.com</a> and are
+        used under its <a href="https://gold-api.com/terms">terms of service</a>.
+      </p>
+
+      <aside class="disclaimer">
+        <p>
+          <strong>This is not financial advice.</strong> Prices shown by this app
+          may be delayed or inaccurate, and no guarantee is made as to their
+          accuracy, completeness or timeliness.
+        </p>
+        <p>
+          The holdings total is a rough idea of what metal is worth at spot. It
+          is not an offer, an appraisal, or what a dealer would actually pay you.
+          Don't make financial decisions based on this app.
+        </p>
+      </aside>
+
+    </article>
+
+    <div class="project-foot">
+      <a href="/kringle-blocks">&larr; Kringle Blocks</a>
+      <a href="/#projects">All projects &rarr;</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 hobochocolate</span>
+      <span>Built by hand. No frameworks, no trackers.</span>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

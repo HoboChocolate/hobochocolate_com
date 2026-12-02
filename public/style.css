@@ -501,3 +501,194 @@ footer{
   max-width:46ch;
   margin:0 0 2rem;
 }
+
+/* ==========================================================
+   project pages
+   Same two-zone layout as the home page: a dark header that
+   fades into paper, with the write-up on the light half.
+   ========================================================== */
+
+.project-hero{
+  padding-block:clamp(3rem, 9vh, 6rem) clamp(2rem, 6vh, 4rem);
+}
+
+.project-hero__back{
+  display:inline-block;
+  font-size:.875rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--chalk);
+  text-decoration:none;
+  margin-bottom:1.5rem;
+}
+.project-hero__back:hover{ color:var(--milk); }
+
+.project-hero h1{
+  font-family:"Fraunces", Georgia, serif;
+  font-variation-settings:"SOFT" 60, "WONK" 1;
+  font-weight:900;
+  font-size:clamp(2.5rem, 7vw, 5rem);
+  line-height:.95;
+  letter-spacing:-.025em;
+  margin:0 0 1rem;
+  text-wrap:balance;
+}
+
+.project-hero__blurb{
+  max-width:var(--measure);
+  font-size:clamp(1.0625rem, 1rem + .4vw, 1.3125rem);
+  line-height:1.5;
+  color:var(--chalk);
+  margin:0 0 2rem;
+  text-wrap:pretty;
+}
+
+/* the row of links and tags under a project title */
+.project-hero__links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.75rem 1.25rem;
+}
+
+.source-link{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  font-weight:500;
+  font-size:.9375rem;
+  text-decoration:none;
+  color:var(--cocoa-deep);
+  background:var(--milk);
+  padding:.55rem 1rem;
+  border-radius:999px;
+  transition:background .15s ease, transform .15s ease;
+}
+.source-link:hover{ background:var(--foil); transform:translateY(-1px); }
+.source-link svg{ width:1.05em; height:1.05em; fill:currentColor; }
+
+.project-hero__tags{
+  font-size:.8125rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--foil);
+}
+
+/* ---------- the write-up, on paper ---------- */
+
+.prose{ padding-block:clamp(1.5rem,5vh,3rem) clamp(2rem,6vh,4rem); }
+
+.prose h2{
+  font-family:"Fraunces", Georgia, serif;
+  font-variation-settings:"SOFT" 40, "WONK" 1;
+  font-weight:700;
+  font-size:clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height:1.15;
+  margin:2.75rem 0 .85rem;
+  text-wrap:balance;
+}
+.prose > :first-child{ margin-top:0; }
+
+.prose h3{
+  font-family:"Fraunces", Georgia, serif;
+  font-variation-settings:"SOFT" 40, "WONK" 1;
+  font-weight:700;
+  font-size:1.1875rem;
+  margin:1.75rem 0 .5rem;
+}
+
+.prose p, .prose li{ max-width:var(--measure); text-wrap:pretty; }
+.prose p{ margin:0 0 1rem; }
+.prose ul{ margin:0 0 1rem; padding-left:1.2rem; }
+.prose li{ margin-bottom:.4rem; }
+.prose strong{ font-weight:600; }
+
+.prose code{
+  font-family:ui-monospace, "DejaVu Sans Mono", monospace;
+  font-size:.875em;
+  background:var(--paper-warm);
+  border:1px solid var(--paper-edge);
+  border-radius:4px;
+  padding:.1em .35em;
+}
+
+.prose pre{
+  background:#2B1810;
+  color:var(--milk);
+  border-radius:8px;
+  padding:1rem 1.15rem;
+  overflow-x:auto;
+  font-size:.875rem;
+  line-height:1.5;
+  margin:0 0 1rem;
+  max-width:var(--measure);
+}
+.prose pre code{
+  background:none;
+  border:none;
+  padding:0;
+  font-size:1em;
+  color:inherit;
+}
+
+.prose a{ color:var(--foil-deep); text-underline-offset:3px; }
+
+/* ---------- screenshots ---------- */
+
+.shots{
+  display:grid;
+  gap:1rem;
+  grid-template-columns:repeat(auto-fit, minmax(16rem, 1fr));
+  margin:1.5rem 0 2rem;
+}
+
+.shot{
+  margin:0;
+  background:var(--paper-warm);
+  border:1px solid var(--paper-edge);
+  border-radius:var(--radius);
+  padding:.6rem;
+  box-shadow:0 1rem 2.5rem rgba(90,58,38,.10);
+}
+
+.shot img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:calc(var(--radius) - 7px);
+}
+
+.shot figcaption{
+  padding:.65rem .35rem .15rem;
+  font-size:.8125rem;
+  color:var(--ink-soft);
+}
+
+/* ---------- a disclaimer that has to be seen ---------- */
+
+.disclaimer{
+  margin:2rem 0 0;
+  padding:1.1rem 1.35rem;
+  border:1px solid var(--paper-edge);
+  border-left:4px solid var(--foil-deep);
+  border-radius:8px;
+  background:var(--paper-warm);
+  color:var(--ink-soft);
+  font-size:.9375rem;
+}
+.disclaimer p{ margin:0 0 .6rem; max-width:none; }
+.disclaimer p:last-child{ margin-bottom:0; }
+.disclaimer strong{ color:var(--ink); }
+
+/* ---------- next / previous project ---------- */
+
+.project-foot{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem 1.5rem;
+  justify-content:space-between;
+  padding-block:clamp(2rem,5vh,3rem);
+  border-top:1px solid var(--paper-edge);
+  font-size:.9375rem;
+}
+.project-foot a{ color:var(--foil-deep); text-underline-offset:3px; }

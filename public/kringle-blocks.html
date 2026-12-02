@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Kringle Blocks — hobochocolate</title>
+<meta name="description" content="A cozy Christmas falling-blocks game in Python. Santa, reindeer, candy canes and the occasional Krampus.">
+<link rel="canonical" href="https://hobochocolate.com/kringle-blocks">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobochocolate.com/kringle-blocks">
+<meta property="og:title" content="Kringle Blocks">
+<meta property="og:description" content="A cozy Christmas falling-blocks game in Python.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1A12'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23C9A227'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23C9A227'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="zone zone--dark">
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="topbar__mark" href="/">hobochocolate</a>
+      <nav class="topbar__links">
+        <a href="/#projects">Projects</a>
+        <a href="/#animations">Animations</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <a class="project-hero__back" href="/#projects">&larr; All projects</a>
+      <h1>Kringle Blocks</h1>
+      <p class="project-hero__blurb">
+        A cozy Christmas falling-blocks game. Santa, reindeer, candy canes,
+        presents and Christmas trees tumble down the chimney, and it's your job
+        to stack them into neat rows before they pile up to the top.
+      </p>
+      <div class="project-hero__links">
+        <a class="source-link" href="https://github.com/HoboChocolate/kringle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.4 4.6 12l4.6 4.6-1.4 1.4L1.8 12 7.8 6zm5.6 0L19.4 12l-4.6 4.6 1.4 1.4L22.2 12 16.2 6z"/></svg>
+          Source on GitHub
+        </a>
+        <span class="project-hero__tags">Python &nbsp;&middot;&nbsp; tkinter &nbsp;&middot;&nbsp; MIT</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="zone zone--paper">
+  <div class="wrap">
+
+    <article class="prose">
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/kringle-gameplay.png" width="726" height="940" loading="lazy"
+               alt="A game in progress: Christmas pieces stacked in a brick chimney, snow falling behind the board, an elf on a shelf beside the score panel">
+          <figcaption>A game in progress.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/kringle-super-elves.png" width="726" height="940" loading="lazy"
+               alt="The Top 5 Super Elves high score board">
+          <figcaption>The Top 5 Super Elves.</figcaption>
+        </figure>
+      </div>
+
+      <h2>The pieces</h2>
+      <p>
+        The usual seven shapes, in Christmas dress. Santa is the long one, four
+        in a row. The present is the square. Candy canes are the two hooked
+        shapes, one bending each way, and the reindeer are the two zig-zags. The
+        tree is the T shape, with a star on top.
+      </p>
+
+      <h2>Look out for Krampus</h2>
+      <p>
+        Krampus was my son's idea, and he's the best thing in the game. Every so
+        often he giggles and jumps in instead of the next piece, at any angle and
+        in any column. He falls faster than the rest, and you can't move, turn or
+        drop him — he lands where he lands.
+      </p>
+      <p>
+        In <strong>Naughty mode</strong> he shoves a row of coal in from the
+        bottom when he lands, lifting your whole stack. The coal row has one gap
+        in it, so you can clear it like any other row. He never turns up in the
+        first thirty seconds, and he takes a break between visits.
+      </p>
+
+      <h2>Nice or Naughty</h2>
+      <p>
+        Nice mode shows a ghost outline of where your piece will land. Naughty
+        mode hides it, and rows you clear with a piece played all the way in
+        Naughty score 25% more. Press <code>N</code> to switch at any time —
+        though peeking at the ghost halfway through a piece costs that piece its
+        bonus. Santa sees everything.
+      </p>
+
+      <h2>Scoring</h2>
+      <p>
+        One row is 100 points, two is 300, three is 500, and four at once — a
+        <strong>Kringle</strong> — is 800, all multiplied by your level. Santa
+        shouts "Ho ho ho!" for a Kringle, and if you're on a controller it
+        rumbles in your hands. Beat the lowest score on the board and you're a
+        Super Elf, with your name saved on the Top 5 list.
+      </p>
+
+      <h2>Playing it</h2>
+      <p>
+        You need Python 3 with tkinter, which most systems already have. The
+        newest step file is always the current game:
+      </p>
+      <pre><code>python3 kringle_step9.py</code></pre>
+      <p>
+        On Debian, Ubuntu or Linux Mint, <code>sudo apt install python3-tk</code>
+        sorts out a missing tkinter, and <code>python3-pygame</code> adds
+        controller support — the game finds a controller on its own if pygame is
+        there, and runs happily on the keyboard if it isn't. Sound plays on Linux
+        and Mac. It was developed and played on Linux Mint.
+      </p>
+
+      <h2>How it was made</h2>
+      <p>
+        Built one step at a time, and every step is still in the repo:
+        <code>kringle_step2.py</code> through <code>kringle_step9.py</code> show
+        the game growing from the first falling blocks to Christmas art, sound,
+        high scores, controller support, fullscreen and Krampus. If you want to
+        see how a small game actually comes together, that progression is more
+        useful than the finished file.
+      </p>
+      <p>
+        Designed at the kitchen table with a very demanding playtester. The
+        <a href="https://github.com/HoboChocolate/kringle#readme">full README</a>
+        has the complete controls table and the notes on swapping in your own
+        sounds and colours.
+      </p>
+
+    </article>
+
+    <div class="project-foot">
+      <a href="/#projects">&larr; All projects</a>
+      <a href="/metals-tracker">Metals Tracker &rarr;</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 hobochocolate</span>
+      <span>Built by hand. No frameworks, no trackers.</span>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>
