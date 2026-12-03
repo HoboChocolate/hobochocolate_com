@@ -258,11 +258,25 @@ a{ color:inherit; }
   transition:transform .18s ease, box-shadow .18s ease;
 }
 
+/* category label sitting above each slab */
+.bar-label{
+  font-family:"Archivo", system-ui, sans-serif;
+  font-size:.8125rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--foil);
+  margin:clamp(1.75rem,4vh,2.75rem) 0 .8rem;
+}
+.bar-section .bar-label:first-of-type{ margin-top:.25rem; }
+
 /* soften only the outer four corners of the slab */
 .bar > :first-child{ border-radius:calc(var(--radius) - 5px) 0 0 0; }
 .bar > :nth-child(2){ border-radius:0 calc(var(--radius) - 5px) 0 0; }
 .bar > :nth-last-child(2){ border-radius:0 0 0 calc(var(--radius) - 5px); }
 .bar > :last-child{ border-radius:0 0 calc(var(--radius) - 5px) 0; }
+/* a slab holding a single segment rounds all four of its own corners */
+.bar > :only-child{ border-radius:calc(var(--radius) - 5px); }
 
 .segment h3{
   font-family:"Fraunces", Georgia, serif;

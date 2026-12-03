@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>GenRyk — hobochocolate</title>
+<meta name="description" content="A sandbox continent generator in Python. Coastlines, mountain ranges, rivers, lakes and biomes, grown from a seed.">
+<link rel="canonical" href="https://hobochocolate.com/genryk">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobochocolate.com/genryk">
+<meta property="og:title" content="GenRyk">
+<meta property="og:description" content="A sandbox continent generator in Python. Roll a seed, get a whole landmass.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1A12'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23C9A227'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23C9A227'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="zone zone--dark">
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="topbar__mark" href="/">hobochocolate</a>
+      <nav class="topbar__links">
+        <a href="/#projects">Projects</a>
+        <a href="/#animations">Animations</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <a class="project-hero__back" href="/#projects">&larr; All projects</a>
+      <h1>GenRyk</h1>
+      <p class="project-hero__blurb">
+        A sandbox continent generator. Roll a seed and it grows a whole
+        landmass — coastline, mountain ranges, rivers, lakes and biomes — then
+        lets you wander around it, draw borders and name the places you like.
+        My son Ryker's idea, and his name is in it.
+      </p>
+      <div class="project-hero__links">
+        <a class="source-link" href="https://github.com/HoboChocolate/GenRyk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.4 4.6 12l4.6 4.6-1.4 1.4L1.8 12 7.8 6zm5.6 0L19.4 12l-4.6 4.6 1.4 1.4L22.2 12 16.2 6z"/></svg>
+          Source on GitHub
+        </a>
+        <span class="project-hero__tags">Python &nbsp;&middot;&nbsp; pygame &nbsp;&middot;&nbsp; numpy</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="zone zone--paper">
+  <div class="wrap">
+
+    <article class="prose">
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/genryk-map.jpg" width="1400" height="875" loading="lazy"
+               alt="A generated continent: green forests, pale desert interior, snow-capped peaks, rivers running to a blue sea, with an archipelago off the west coast">
+          <figcaption>One seed, start to finish.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/genryk-coast.jpg" width="1400" height="875" loading="lazy"
+               alt="The same map magnified twenty times, showing a ragged coastline of coves and islets with two rivers reaching the sea">
+          <figcaption>Twenty times closer, still finding coastline.</figcaption>
+        </figure>
+      </div>
+
+      <h2>How a continent gets built</h2>
+      <p>
+        Six stages, each one feeding the next, which is why the result hangs
+        together instead of looking like separate noise fields piled up. Land
+        shape first, then mountains, then the altitude curve that keeps most
+        ground low. Then water, then climate, then biomes.
+      </p>
+      <p>
+        The coastline gets its wiggle from <strong>domain warping</strong> —
+        every point of the map is pulled sideways by a second field of noise
+        before anything is drawn, so bays and headlands fall out of it instead
+        of smooth arcs. Mountains are placed by long sinuous belts, with ridged
+        noise supplying the crests, which puts ranges inland in lines rather
+        than scattering peaks at random.
+      </p>
+
+      <h2>Water finds its own way down</h2>
+      <p>
+        The ocean is whatever water reaches the edge of the map. Everything
+        else is a puzzle: inland hollows have to be filled before rain can
+        drain anywhere, so the whole surface goes through a flood fill that
+        raises every pit until it has an outlet. Then one unit of rain lands on
+        every cell of land and runs downhill, and wherever enough of it piles
+        up into the same channel, that's a river. The hollows the fill had to
+        raise are the lakes.
+      </p>
+      <p>
+        Nothing in there decides where rivers should go. They go where the
+        ground sends them, which is the whole point — they always reach the
+        sea, they always join up the right way round, and they get fatter
+        downstream because that's just how much water is in them by then.
+      </p>
+
+      <h2>Weather that makes sense</h2>
+      <p>
+        Temperature is latitude, minus height. Rainfall is the part I enjoyed
+        most: air is marched across the map along prevailing winds — trade
+        easterlies in the tropics, westerlies in the middle latitudes — picking
+        up moisture over water and dumping it wherever the ground rises.
+      </p>
+      <p>
+        Nobody tells it to put a desert anywhere. But air that has just climbed
+        a mountain range has nothing left to give, so the far side comes out
+        dry, and you get a rain shadow with a desert sitting in it. The biomes
+        are then just a lookup from temperature, rainfall and altitude — so the
+        desert appears because the weather put it there.
+      </p>
+
+      <figure class="shot">
+        <img src="/img/genryk-rainfall.jpg" width="1400" height="875" loading="lazy"
+             alt="The same continent drawn as a rainfall map: wet blue-green along the windward coast, fading to dry sand colours across the interior behind the mountain ranges">
+        <figcaption>The same continent, drawn by rainfall. Nothing placed that by hand.</figcaption>
+      </figure>
+
+      <h2>Zooming in</h2>
+      <p>
+        The simulation runs on a grid, so magnifying past one pixel per cell
+        has nothing real left to show, and interpolation alone only ever gives
+        you smooth blobs. So past a certain zoom the map starts inventing
+        terrain the simulation never had — noise addressed by world position
+        rather than drawn on a grid, so the same ground gets the same detail
+        every time you look at it and nothing crawls as you pan.
+      </p>
+      <p>
+        An octave gets added per doubling of zoom, faded in so nothing pops,
+        and how much of it lands anywhere depends on how broken-up that ground
+        already is. Mountains go rugged; plains and the sea floor stay calm.
+        It happens before the biomes are worked out, so snow lines and
+        coastlines are redrawn around it. That's where the coves come from.
+      </p>
+
+      <h2>Using it</h2>
+      <p>
+        There's a sidebar of sliders — sea level, continent size, roughness,
+        mountains, islands, temperature, rainfall, rivers, lakes — and five
+        ways to look at the same world: biomes, elevation, temperature,
+        rainfall and plain shaded relief. Drag to pan, wheel to zoom,
+        <code>F</code> to fit the whole thing back on screen, <code>F11</code>
+        for full screen.
+      </p>
+      <p>
+        Two tools sit on top of the map. <strong>Border</strong> draws a
+        political boundary point by point, each one in its own colour.
+        <strong>Label</strong> drops a name wherever you click. A saved map is
+        a few hundred bytes of JSON — the seed, the slider settings and your
+        borders and labels — because the world itself can always be grown again
+        from the seed. There's a PNG export for when you want the picture.
+      </p>
+
+      <h2>Running it</h2>
+      <p>
+        Python 3 with numpy and pygame, and nothing else:
+      </p>
+      <pre><code>pip install --user numpy pygame
+python3 main.py</code></pre>
+      <p>
+        A medium map takes about a third of a second to generate; the largest
+        setting, 768&times;480 cells, takes under two. Developed and played on
+        Linux Mint.
+      </p>
+
+      <h2>Where it's going</h2>
+      <p>
+        This is the boilerplate — the part that had to be solid before anything
+        fun could sit on it. The generator never imports pygame, so it can be
+        driven from a script or a future game without opening a window, which
+        was deliberate. Next up is probably settlements: score every cell on
+        fresh water, flat ground and access to the coast, then drop towns on
+        the best spots. Ryker has ideas beyond that, and they're his to tell.
+      </p>
+
+    </article>
+
+    <div class="project-foot">
+      <a href="/kringle-blocks">&larr; Kringle Blocks</a>
+      <a href="/metals-tracker">Metals Tracker &rarr;</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 hobochocolate</span>
+      <span>Built by hand. No frameworks, no trackers.</span>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>
