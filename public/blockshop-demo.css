@@ -1,0 +1,210 @@
+/* ==========================================================
+   Jack's Block Shop — styling for the playable demo.
+   Only loaded by /jacks-block-shop. Uses the site's own
+   variables from style.css, so it stays in the family.
+   ========================================================== */
+
+.demo{
+  background:var(--paper-warm);
+  border:1px solid var(--paper-edge);
+  border-radius:var(--radius);
+  padding:clamp(1rem, 3vw, 1.75rem);
+  margin:0 0 3rem;
+  box-shadow:0 1rem 2.5rem rgba(42,26,18,.07);
+}
+
+.demo__head{ margin-bottom:1.25rem; }
+.demo__head h2{ margin:0 0 .35rem; }
+.demo__head p{ margin:0; color:var(--ink-soft); max-width:52ch; }
+
+/* ---- the two canvases ---- */
+.demo__stage{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+  gap:clamp(1rem, 3vw, 2rem);
+  align-items:start;
+}
+@media (max-width:760px){
+  .demo__stage{ grid-template-columns:1fr; justify-items:center; }
+}
+
+.demo__plate{ width:100%; display:flex; flex-direction:column; align-items:center; }
+
+.demo__label{
+  font-size:.82rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-bottom:.5rem;
+  text-align:center;
+  min-height:1.2em;
+}
+
+canvas[data-paint]{
+  touch-action:none;             /* so a finger paints instead of scrolling */
+  cursor:crosshair;
+  border-radius:6px;
+  border:1px solid var(--paper-edge);
+  background:#d9d4c7;
+  max-width:100%;
+  image-rendering:pixelated;
+}
+
+canvas[data-cube]{
+  touch-action:none;
+  cursor:grab;
+  border-radius:var(--radius);
+  background:#1e222c;
+  max-width:100%;
+}
+canvas[data-cube]:active{ cursor:grabbing; }
+
+.demo__hint{ font-size:.82rem; color:var(--ink-soft); margin:.5rem 0 .6rem; }
+
+/* a group of chips that sits inside a labelled row */
+.demo__group{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
+
+/* hairline between the drawing tools and the undo buttons */
+.demo__sep{
+  width:1px;
+  height:1.4rem;
+  background:var(--paper-edge);
+  margin:0 .35rem;
+}
+@media (max-width:620px){ .demo__sep{ display:none; } }
+
+/* ---- chips: tools, link presets, actions ---- */
+.demo__row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+  align-items:center;
+  margin-top:1.25rem;
+}
+.demo__rowlabel{
+  font-size:.82rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-right:.3rem;
+}
+
+.demo__chip{
+  font:inherit;
+  font-size:.92rem;
+  font-weight:500;
+  padding:.42rem .85rem;
+  border-radius:999px;
+  border:1px solid var(--paper-edge);
+  background:var(--paper);
+  color:var(--ink);
+  cursor:pointer;
+  transition:background .12s ease, border-color .12s ease, color .12s ease;
+}
+.demo__chip:hover{ border-color:var(--foil-deep); }
+.demo__chip.is-on{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--paper);
+}
+
+/* ---- colours ---- */
+.demo__palette{
+  display:grid;
+  grid-template-columns:repeat(16, 1fr);
+  gap:4px;
+  margin-top:.6rem;
+  max-width:36rem;
+}
+@media (max-width:620px){
+  .demo__palette{ grid-template-columns:repeat(8, 1fr); }
+}
+.demo__swatch{
+  aspect-ratio:1;
+  border:1px solid rgba(42,26,18,.18);
+  border-radius:4px;
+  cursor:pointer;
+  padding:0;
+  transition:transform .1s ease;
+}
+.demo__swatch:hover{ transform:scale(1.12); }
+.demo__swatch.is-on{
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+}
+
+/* ---- the six sides ---- */
+.demo__strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  margin-top:.6rem;
+}
+.demo__face{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.3rem;
+  padding:.3rem;
+  background:var(--paper);
+  border:2px solid var(--paper-edge);
+  border-radius:8px;
+  cursor:pointer;
+}
+.demo__face.is-linked{ border-color:var(--foil-deep); }
+.demo__face.is-primary{ border-color:var(--ink); background:#fff; }
+.demo__facecanvas{
+  width:52px; height:52px;
+  display:block;
+  image-rendering:pixelated;
+  border-radius:3px;
+}
+.demo__facename{ font-size:.72rem; color:var(--ink-soft); }
+.demo__face.is-primary .demo__facename{ color:var(--ink); font-weight:600; }
+
+/* ---- the download end ---- */
+.demo__out{
+  margin-top:1.5rem;
+  padding-top:1.25rem;
+  border-top:1px solid var(--paper-edge);
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  align-items:center;
+}
+.demo__out input[type=text], .demo__out select{
+  font:inherit;
+  font-size:.92rem;
+  padding:.42rem .6rem;
+  border-radius:8px;
+  border:1px solid var(--paper-edge);
+  background:var(--paper);
+  color:var(--ink);
+}
+.demo__out input[type=text]{ width:11rem; }
+
+.demo__go{
+  font:inherit;
+  font-size:.92rem;
+  font-weight:600;
+  padding:.5rem 1.05rem;
+  border-radius:999px;
+  border:1px solid var(--ink);
+  background:var(--ink);
+  color:var(--paper);
+  cursor:pointer;
+}
+.demo__go:hover{ background:var(--foil-deep); border-color:var(--foil-deep); }
+.demo__go--quiet{ background:transparent; color:var(--ink); }
+.demo__go--quiet:hover{ background:var(--paper); color:var(--ink); border-color:var(--foil-deep); }
+
+.demo__status{
+  margin:.9rem 0 0;
+  font-size:.88rem;
+  color:var(--ink-soft);
+  min-height:1.4em;
+}
+
+/* Without JavaScript the canvases stay blank, so say so instead. */
+.demo__nojs{ color:var(--ink-soft); font-size:.9rem; margin:.75rem 0 0; }
+.demo.is-ready .demo__nojs{ display:none; }

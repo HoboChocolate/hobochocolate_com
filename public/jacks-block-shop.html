@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Jack's Block Shop — hobochocolate</title>
+<meta name="description" content="Paint the six sides of a Minecraft block, spin it in 3-D, and send it into the game as a resource pack. Written in Python, with a playable version right on the page.">
+<link rel="canonical" href="https://hobochocolate.com/jacks-block-shop">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobochocolate.com/jacks-block-shop">
+<meta property="og:title" content="Jack's Block Shop">
+<meta property="og:description" content="Paint a Minecraft block, turn it over in 3-D, then play with it. Built for an eight-year-old, in pure Python.">
+<meta property="og:image" content="https://hobochocolate.com/img/blockshop-window.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1A12'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23C9A227'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23C9A227'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blockshop-demo.css">
+<script src="/blockshop-demo.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="zone zone--dark">
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="topbar__mark" href="/">hobochocolate</a>
+      <nav class="topbar__links">
+        <a href="/#projects">Projects</a>
+        <a href="/#animations">Animations</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <a class="project-hero__back" href="/#projects">&larr; All projects</a>
+      <h1>Jack's Block Shop</h1>
+      <p class="project-hero__blurb">
+        A paint program for Minecraft blocks. Colour the six sides, watch the
+        block turn over in 3-D as you work, then send it into the game. Built
+        for Jack, who is eight and a half and knows Minecraft a good deal
+        better than I do.
+      </p>
+      <div class="project-hero__links">
+        <a class="source-link" href="https://github.com/HoboChocolate/jacksblockshop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.4 4.6 12l4.6 4.6-1.4 1.4L1.8 12 7.8 6zm5.6 0L19.4 12l-4.6 4.6 1.4 1.4L22.2 12 16.2 6z"/></svg>
+          Source on GitHub
+        </a>
+        <span class="project-hero__tags">Python &nbsp;&middot;&nbsp; tkinter &nbsp;&middot;&nbsp; Minecraft</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="zone zone--paper">
+  <div class="wrap">
+
+    <!-- ============ THE PLAYABLE BIT ============
+         A trimmed-down copy of the app, rewritten for the page.
+         Markup here, behaviour in /blockshop-demo.js. -->
+    <section class="demo" id="demo">
+
+      <div class="demo__head">
+        <h2>Have a go</h2>
+        <p>
+          This is the app in miniature, running right here. Paint a side, and
+          every side you have linked changes with it. The block turns as you work.
+        </p>
+      </div>
+
+      <div class="demo__stage">
+        <div class="demo__plate">
+          <div class="demo__label" data-now>Painting the Front</div>
+          <canvas data-paint width="420" height="420" aria-label="The painting grid, sixteen squares by sixteen"></canvas>
+        </div>
+        <div class="demo__plate">
+          <div class="demo__label">The block</div>
+          <canvas data-cube width="360" height="360" aria-label="The painted block, turning"></canvas>
+          <p class="demo__hint">drag it to turn it</p>
+          <button class="demo__chip" type="button" data-spin>Stop spinning</button>
+        </div>
+      </div>
+
+      <p class="demo__nojs">The painter needs JavaScript. Everything below works without it.</p>
+
+      <div class="demo__row">
+        <span class="demo__rowlabel">Tools</span>
+        <span data-tools class="demo__group"></span>
+        <span class="demo__sep" aria-hidden="true"></span>
+        <button class="demo__chip" type="button" data-undo>Undo</button>
+        <button class="demo__chip" type="button" data-clear>Empty this side</button>
+      </div>
+
+      <div class="demo__row">
+        <span class="demo__rowlabel">Link</span>
+        <span data-presets class="demo__group"></span>
+      </div>
+
+      <div data-palette class="demo__palette"></div>
+
+      <div data-strip class="demo__strip"></div>
+
+      <div class="demo__out">
+        <label class="demo__rowlabel" for="blockname">Name</label>
+        <input id="blockname" type="text" data-name value="cocoa_block" spellcheck="false">
+        <label class="demo__rowlabel" for="target">Replaces</label>
+        <select id="target" data-target></select>
+        <button class="demo__go" type="button" data-pack>Download the resource pack</button>
+        <button class="demo__go demo__go--quiet" type="button" data-json>Save the block</button>
+        <button class="demo__go demo__go--quiet" type="button" data-reset>Start over</button>
+      </div>
+
+      <p class="demo__status" data-status role="status">
+        Press <strong>Four sides</strong>, then paint — all four change at once.
+      </p>
+
+    </section>
+
+    <article class="prose">
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/blockshop-window.png" width="1318" height="884" loading="lazy"
+               alt="Jack's Block Shop: a sixteen-by-sixteen painting grid in the middle, colour swatches and tools down the left, a cocoa-coloured block turning in 3-D on the right, and the six sides of the block laid out along the bottom">
+          <figcaption>Painting the top of a block. The four sides are linked, so they change together.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/blockshop-grass.png" width="1318" height="884" loading="lazy"
+               alt="The same program with a grass-style block: green on top, dirt below, and a grassy lip along the top of each side">
+          <figcaption>A grass-style block: four sides the same, top and bottom their own.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Sixteen by sixteen, on purpose</h2>
+      <p>
+        A Minecraft block texture is sixteen pixels square. So the painting grid
+        is sixteen pixels square too, and every square you fill in is one real
+        Minecraft pixel. Nothing is scaled, nothing is smoothed, and what comes
+        out looks exactly like what went in.
+      </p>
+      <p>
+        That one decision made everything else simpler. Fat squares are easier
+        for a child to hit than brush strokes. Flood fill, undo and the colour
+        picker all become easy. And the file the program writes is already the
+        file the game wants.
+      </p>
+
+      <h2>Linking the sides</h2>
+      <p>
+        Most Minecraft blocks repeat themselves. A grass block is one picture on
+        top, a different one underneath, and the same picture on all four sides.
+        So you can link any sides together, and whatever you paint lands on all
+        of them at once.
+      </p>
+      <p>
+        The whole recipe for a grass block is three steps: press
+        <strong>Four sides</strong> and paint the dirt with a green lip along the
+        top, click <strong>Top</strong> on its own and paint the grass, then
+        <strong>Bottom</strong> and paint the dirt. The six little pictures along
+        the bottom of the window are the block unfolded, and they fill in as you go.
+      </p>
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/blockshop-cube.png" width="640" height="700" loading="lazy"
+               alt="Close-up of the 3-D block: a cocoa-brown cube with gold flecks, the top face lighter than the sides">
+          <figcaption>Every one of the 768 visible pixels is drawn as its own little shape.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/blockshop-controller.png" width="700" height="620" loading="lazy"
+               alt="The controller setup screen, listing each job beside the button number it is bound to, with a Learn button for each">
+          <figcaption>Teaching it which button is which.</figcaption>
+        </figure>
+      </div>
+
+      <h2>The block you can turn</h2>
+      <p>
+        The 3-D view isn't a photograph of the block — it is the block, drawn
+        one pixel at a time. Each face is 256 little four-sided shapes, up to
+        768 of them on screen at once, shaded the way Minecraft shades a block:
+        brightest on top, dimmer on the sides, darkest underneath. Drag it to
+        turn it, scroll to zoom, or set it spinning and leave it.
+      </p>
+
+      <h2>A Pro Controller, because he asked</h2>
+      <p>
+        Jack wanted to paint with a Switch Pro Controller, so it does that too.
+        Plug one in or pair it over Bluetooth and the program finds it on its
+        own — Linux hands a gamepad to any program that asks as a little stream
+        of numbers, so there was nothing to install. The left stick moves around
+        the grid, <strong>A</strong> paints and keeps painting while you move,
+        <strong>Y</strong> fills, the shoulder buttons walk through the colours
+        and the right stick turns the block.
+      </p>
+      <p>
+        The catch is that no two Linux systems agree on which button is number
+        seven. Rather than guess, there's a setup screen: press
+        <em>Learn</em> next to a job, press the button you want, and it remembers.
+      </p>
+
+      <h2>Getting it into Minecraft</h2>
+      <p>
+        Java Edition lets a resource pack change how a block looks without any
+        mods, so that is what the program writes: a <code>.zip</code> with your
+        six textures, a model that points at them, and the little file that tells
+        the game which versions it suits. It drops it straight into
+        <code>.minecraft/resourcepacks</code>, and you turn it on under
+        <em>Options &rarr; Resource Packs</em>.
+      </p>
+      <p>
+        You pick which block wears your painting — wool, concrete, planks, stone,
+        glass and so on. Grass and leaves are deliberately missing from that
+        list, because Minecraft tints those green no matter what you give it, and
+        the tint would wreck the colours. Squares you leave empty really do come
+        out see-through, using the same trick the game's own glass uses.
+      </p>
+      <p>
+        It redresses a block that already exists rather than adding a new one.
+        A genuinely new block, with its own name and its own behaviour, needs a
+        Fabric mod — that's the next thing to build.
+      </p>
+
+      <h2>Running it</h2>
+      <p>
+        You need Python 3 with tkinter, which most systems already have:
+      </p>
+      <pre><code>python3 jacksblockshop.py</code></pre>
+      <p>
+        That is the whole installation. There is no pip, no Pillow, no pygame
+        and no numpy — the PNG files are written byte by byte with
+        <code>zlib</code>, the 3-D view is drawn on a plain canvas, and the
+        gamepad is read straight from <code>/dev/input</code>. On Linux Mint,
+        <code>sudo apt install python3-tk</code> covers the one thing that might
+        be missing. It can also open the textures out of the Minecraft you
+        already have installed, so you can take a real block apart and paint
+        over it.
+      </p>
+
+      <h2>How it went</h2>
+      <p>
+        Built in an afternoon, then handed to the person it was made for, which
+        is the only test that counts. The
+        <a href="https://github.com/HoboChocolate/jacksblockshop#readme">README</a>
+        has the full controls, and there are 37 tests in the repo covering
+        everything that isn't a window — including the PNG reader, which was
+        checked against all 1,269 block textures in the real game.
+      </p>
+
+    </article>
+
+    <div class="project-foot">
+      <a href="/#projects">&larr; All projects</a>
+      <a href="/kringle-blocks">Kringle Blocks &rarr;</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 hobochocolate</span>
+      <span>Built by hand. No frameworks, no trackers.</span>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>
