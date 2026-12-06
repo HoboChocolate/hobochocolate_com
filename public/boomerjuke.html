@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>BoomerJuke — hobochocolate</title>
+<meta name="description" content="A 1950s jukebox music player for Linux, with very large text and buttons, built on GTK 3 and GStreamer. Plays the music already on your computer.">
+<link rel="canonical" href="https://hobochocolate.com/boomerjuke">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobochocolate.com/boomerjuke">
+<meta property="og:title" content="BoomerJuke">
+<meta property="og:description" content="A jukebox for the music already on your computer, with text and buttons big enough to read across the room.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1A12'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23C9A227'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23C9A227'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="zone zone--dark">
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="topbar__mark" href="/">hobochocolate</a>
+      <nav class="topbar__links">
+        <a href="/#projects">Projects</a>
+        <a href="/#animations">Animations</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <a class="project-hero__back" href="/#projects">&larr; All projects</a>
+      <h1>BoomerJuke</h1>
+      <p class="project-hero__blurb">
+        A jukebox for the music already sitting on your computer, with text and
+        buttons big enough to read from across the room. Neon rail, chrome rim,
+        four colours and a crossfade. No account, no subscription, nothing
+        streamed from anywhere.
+      </p>
+      <div class="project-hero__links">
+        <a class="source-link" href="https://github.com/HoboChocolate/boomer_juke">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.4 4.6 12l4.6 4.6-1.4 1.4L1.8 12 7.8 6zm5.6 0L19.4 12l-4.6 4.6 1.4 1.4L22.2 12 16.2 6z"/></svg>
+          Source on GitHub
+        </a>
+        <span class="project-hero__tags">Python &nbsp;&middot;&nbsp; GTK 3 &nbsp;&middot;&nbsp; GStreamer</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="zone zone--paper">
+  <div class="wrap">
+
+    <article class="prose">
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/boomerjuke.png" width="1366" height="740" loading="lazy"
+               alt="BoomerJuke in Cherry Red dark: a glowing orange neon rail around the window, the Boomer Juke script logo top left, a large now-playing panel reading Come Together by The Beatles, and a row of oversized Previous, Pause, Stop, Next and volume buttons above an artist list and a song list">
+          <figcaption>Cherry Red, dark. The neon rail drifts through the spectrum while it plays.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/boomerjuke-light.png" width="1366" height="740" loading="lazy"
+               alt="The same player in Sky Blue light: cream background, blue buttons, a green neon rail, showing the All Songs list with title, artist, album and time columns">
+          <figcaption>Sky Blue, light, on the All Songs list.</figcaption>
+        </figure>
+      </div>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>Plays what's in your Music folder — mp3, FLAC, Ogg, Opus, m4a, WAV and nine more</li>
+        <li>Browse by Artists, Albums, All Songs or Genres, with a search box over the lot</li>
+        <li>Everything oversized: Smaller and Bigger step the whole interface from 14pt to 48pt</li>
+        <li>Four colour schemes — Cherry Red, Sunny Yellow, Sky Blue, Chrome Silver — each dark or light</li>
+        <li>Crossfade of off, 3, 6 or 10 seconds between songs</li>
+        <li>A mini player that shrinks to a bar of big buttons and stays in front of other windows</li>
+        <li>Remembers the queue and the exact second you stopped, so Play carries on where you left off</li>
+        <li>Sort by title, artist, album or year; <em>The</em> is ignored when sorting, so The Beatles files under B</li>
+        <li>One Python file, one installer, no account and nothing phoning home</li>
+      </ul>
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/boomerjuke-mini.png" width="1020" height="250" loading="lazy"
+               alt="The mini player: a narrow bar edged in green neon showing the song title and artist, with large Previous, Pause, Next, Stop, Quieter and Louder buttons, plus Full size and Close">
+          <figcaption>The mini player. Minimising does this too.</figcaption>
+        </figure>
+      </div>
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/boomerjuke-colours.png" width="1366" height="740" loading="lazy"
+               alt="The Colours popover open over the player, offering Cherry Red, Sunny Yellow, Sky Blue and Chrome Silver, a Dark and Light pair, and a toggle for moving neon lights">
+          <figcaption>Every choice is a button. No menus, no settings screen.</figcaption>
+        </figure>
+      </div>
+
+      <h2>How it works</h2>
+      <p>
+        The library is a walk of the music folder with
+        <a href="https://mutagen.readthedocs.io/">mutagen</a> reading the tags,
+        kept in a JSON cache. Each song is stored with the file's modification
+        time, so a rescan only re-reads files that actually changed — on a
+        library that hasn't moved, the second start is near enough instant. If
+        mutagen isn't installed it falls back to folder and file names, which is
+        usually artist and title anyway. The scan runs on a background thread and
+        posts progress back through <code>GLib.idle_add</code>, so the window
+        stays alive while it counts.
+      </p>
+      <p>
+        Playback is two GStreamer <code>playbin</code> elements rather than one.
+        Calling them decks turned out to be the useful way to think about it: to
+        crossfade, the next song starts on the idle deck at zero volume and a
+        timer walks one gain down while the other comes up. One playbin can't
+        overlap with itself, and two of them means the fade is just arithmetic on
+        two volume properties instead of anything clever with pipelines.
+      </p>
+      <p>
+        The neon rail and the logo are drawn with Cairo on the GTK draw signal —
+        a chrome rim, a glowing tube and forty-odd bubbles, cycling through red,
+        orange, yellow, green, blue, indigo and violet at five seconds a colour.
+        It's the one indulgent part of the program. Turning the movement off is a
+        button, because a tube that never stops pulsing is not for everyone.
+      </p>
+      <p>
+        Settings live in <code>~/.config/boomerjuke/settings.json</code> and the
+        library cache in <code>~/.cache/boomerjuke/</code>. Delete either to start
+        fresh; if one is missing or damaged the app shrugs and uses the defaults.
+      </p>
+
+      <h2>Installing it</h2>
+      <p>
+        Linux with GTK 3 — written and tested on Linux Mint. Download the folder,
+        open it in a terminal and run:
+      </p>
+      <pre><code>bash install.sh</code></pre>
+      <p>
+        That pulls in the GTK and GStreamer packages Mint doesn't ship by
+        default, copies the player to
+        <code>~/.local/share/boomerjuke/</code>, and puts BoomerJuke in the menu
+        under Sound &amp; Video with an icon on the desktop. It asks for your
+        password once, for the package install. To remove it:
+        <code>bash uninstall.sh</code> — your music is never touched.
+      </p>
+
+      <h2>Why it looks like this</h2>
+      <p>
+        Every music player I could point someone at assumes you can read 11pt
+        grey-on-grey and know what a hamburger menu is. This one has four
+        buttons the size of coasters, a title you can read standing up, and no
+        screen that isn't the one you're looking at. The jukebox is partly a joke
+        and mostly a reason for everything to be enormous.
+      </p>
+
+    </article>
+
+    <div class="project-foot">
+      <a href="/metals-tracker">&larr; Metals Tracker</a>
+      <a href="/#projects">All projects &rarr;</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 hobochocolate</span>
+      <span>No frameworks, no trackers.</span>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>
