@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-maintained. Add a <url> when you add a page; drop 404.html,
+     it's noindex. Dates are the last meaningful edit, not the deploy. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://hobochocolate.com/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://hobochocolate.com/kringle-blocks</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hobochocolate.com/jacks-block-shop</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hobochocolate.com/genryk</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hobochocolate.com/metals-tracker</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hobochocolate.com/boomerjuke</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hobochocolate.com/vegan-escape</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

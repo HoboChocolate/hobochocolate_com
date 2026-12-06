@@ -234,6 +234,11 @@ a{ color:inherit; }
 
 .bar-section{ padding-block:clamp(2rem,6vh,4rem) 0; }
 
+/* A bar down on paper (the animations one) needs its own bottom
+   padding — the dark zone supplies that for the projects bar, but
+   here the next section's hairline would otherwise hug the slab. */
+.zone--paper .bar-section{ padding-bottom:clamp(2rem,6vh,4rem); }
+
 .bar{
   display:grid;
   grid-template-columns:repeat(2, 1fr);
