@@ -1,0 +1,260 @@
+/* ==========================================================
+   Kringle Blocks — styling for the playable version.
+   Only loaded by /kringle-blocks. Uses the site's own
+   variables from style.css, so it stays in the family.
+   ========================================================== */
+
+.demo{
+  background:var(--paper-warm);
+  border:1px solid var(--paper-edge);
+  border-radius:var(--radius);
+  padding:clamp(1rem, 3vw, 1.75rem);
+  margin:0 0 3rem;
+  box-shadow:0 1rem 2.5rem rgba(42,26,18,.07);
+}
+
+.demo__head{ margin-bottom:1.25rem; }
+.demo__head h2{ margin:0 0 .35rem; }
+.demo__head p{ margin:0; color:var(--ink-soft); max-width:52ch; }
+
+/* The whole game is one focusable box: it only takes the arrow keys while it
+   has focus, so the page still scrolls normally for someone just reading. */
+.kringle{ outline:none; }
+.kringle:focus-visible .kringle__frame{
+  box-shadow:0 0 0 3px var(--foil-deep);
+}
+
+/* ---- the board ---- */
+.kringle__frame{
+  position:relative;
+  container-type:inline-size;      /* lets the name box scale with the board */
+  width:100%;
+  max-width:726px;                 /* the game's own size, pixel for pixel */
+  margin:0 auto;
+  border-radius:8px;
+  overflow:hidden;
+  background:#2a1612;              /* chimney brick, until the pictures arrive */
+  line-height:0;
+}
+
+.kringle__frame canvas{
+  display:block;
+  width:100%;
+  height:auto;
+  cursor:pointer;
+  touch-action:manipulation;       /* no double-tap zoom while playing */
+}
+
+.kringle__loading{
+  position:absolute;
+  inset:0;
+  margin:0;
+  display:grid;
+  place-items:center;
+  font-size:.9rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--chalk);
+  line-height:1.4;
+}
+.kringle[data-ready] .kringle__loading{ display:none; }
+
+/* The box a new Super Elf types their name into. It sits over the board at
+   the same spot the desktop game puts it, and grows and shrinks with it. */
+.kringle__name{
+  position:absolute;
+  left:33.7%;                      /* middle of the board */
+  top:51.9%;
+  transform:translate(-50%, -50%);
+  width:28cqw;
+  box-sizing:border-box;
+  padding:.3em .4em;
+  font:bold 2.9cqw Arial, Helvetica, sans-serif;
+  text-align:center;
+  color:#e9c46a;
+  background:#14304a;
+  border:none;
+  border-radius:2px;
+  box-shadow:0 0 0 2px #e9c46a;
+  caret-color:#e9c46a;
+  outline:none;
+  line-height:1.2;
+}
+
+/* ---- the phone layout ---- */
+/* The game is 726 wide because of its side panel, and squeezing all of that
+   onto a phone leaves the board too small to play. So on a narrow touch
+   screen the canvas is scaled up and the frame crops it to the board alone —
+   13 to 477 across, 13 to 927 down, which is the board and its iron frame —
+   and the numbers from the side panel are repeated underneath as page text.
+   An iPad is wide enough for the real thing, so only phones get this. */
+.kringle__readout{ display:none; }
+
+@media (hover:none) and (pointer:coarse) and (max-width:700px){
+  /* Every millimetre of width is a bigger square to aim at, so the padding
+     round the game gets out of the way here. */
+  .kringle{
+    padding:.6rem;
+    margin-inline:calc(var(--edge) * -1);   /* out past the page's own margins */
+    border-inline:none;
+    border-radius:0;
+  }
+  .kringle .demo__head{
+    margin-bottom:.9rem;
+    padding-inline:calc(var(--edge) - .6rem);   /* the words stay indented */
+  }
+  .kringle .kringle__hint{ padding-inline:calc(var(--edge) - .6rem); }
+
+  .kringle__frame{ aspect-ratio:464 / 914; }
+
+  .kringle__frame canvas{
+    width:calc(100% * 726 / 464);          /* 464 of it fills the frame... */
+    margin-left:calc(-100% * 13 / 464);    /* ...starting at the iron frame */
+    margin-top:calc(-100% * 13 / 464);     /* (both resolve against width) */
+  }
+
+  /* The board is the whole frame now, so the name box sits dead centre. */
+  .kringle__name{ left:50%; width:43.7cqw; font-size:4.5cqw; }
+
+  .kringle__readout{
+    display:grid;
+    grid-template-columns:repeat(5, minmax(0,1fr));
+    gap:.4rem;
+    align-items:end;
+    max-width:726px;
+    margin:.6rem auto 0;
+  }
+  .kringle__stat{
+    background:var(--paper);
+    border:1px solid var(--paper-edge);
+    border-radius:8px;
+    padding:.4rem .3rem .45rem;
+    text-align:center;
+    line-height:1.15;
+  }
+  .kringle__stat span{
+    display:block;
+    font-size:.6rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .kringle__stat b{
+    font:600 1rem/1.2 Archivo, system-ui, sans-serif;
+    color:var(--foil-deep);
+  }
+  .kringle__stat--next{
+    grid-column:1 / -1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.7rem;
+    padding:.15rem .3rem;
+    min-height:2.6rem;
+  }
+  .kringle__stat--next span{ display:inline-block; }
+  .kringle__stat--next canvas{ display:block; max-height:2.3rem; width:auto; }
+}
+
+/* ---- the buttons for a phone ---- */
+/* A phone has no keyboard, so these do the same jobs. They are hidden on a
+   computer, where the keys in the side panel are the real controls. */
+.kringle__pad{ display:none; }
+
+@media (hover:none) and (pointer:coarse){
+  .kringle__pad{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0,1fr));
+    gap:.5rem;
+    max-width:726px;
+    margin:.75rem auto 0;
+  }
+  .kringle__pad button{
+    font:600 1.15rem/1 Archivo, system-ui, sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    border:1px solid var(--paper-edge);
+    border-radius:10px;
+    padding:.85rem .5rem;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-user-select:none;
+    user-select:none;
+  }
+  .kringle__pad button:active{
+    background:var(--paper-warm);
+    transform:translateY(1px);
+  }
+  .kringle__pad button small{
+    display:block;
+    margin-top:.15rem;
+    font-size:.62rem;
+    font-weight:400;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+}
+
+.kringle__hint{
+  margin:.9rem auto 0;
+  max-width:62ch;
+  font-size:.86rem;
+  color:var(--ink-soft);
+  text-align:center;
+}
+.kringle__hint kbd{
+  font:inherit;
+  font-weight:600;
+  background:var(--paper);
+  border:1px solid var(--paper-edge);
+  border-radius:4px;
+  padding:.05em .35em;
+}
+
+.demo__nojs{
+  margin:.9rem 0 0;
+  font-size:.86rem;
+  color:var(--ink-soft);
+}
+
+/* ---- filling the screen (the F key) ---- */
+.kringle:fullscreen{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#2a1612;
+  border:none;
+  border-radius:0;
+  padding:0;
+  margin:0;
+  box-shadow:none;
+}
+.kringle:fullscreen .demo__head,
+.kringle:fullscreen .kringle__hint,
+.kringle:fullscreen .demo__nojs{ display:none; }
+
+.kringle:fullscreen .kringle__frame{
+  width:auto;
+  max-width:none;
+  height:100vh;
+  border-radius:0;
+}
+.kringle:fullscreen .kringle__frame canvas{
+  width:auto;
+  height:100vh;
+}
+@media (hover:none) and (pointer:coarse) and (max-width:700px){
+  /* A phone is already nearly all board, so fullscreen just takes the page
+     furniture away and lets the board have the full width. Fitting it to the
+     height instead would make it smaller, not bigger. */
+  .kringle:fullscreen{ display:block; overflow:auto; padding:.5rem 0; }
+  .kringle:fullscreen .kringle__frame{ width:100%; height:auto; }
+  .kringle:fullscreen .kringle__frame canvas{
+    width:calc(100% * 726 / 464);
+    height:auto;
+  }
+  .kringle:fullscreen .kringle__readout{ display:grid; }
+  .kringle:fullscreen .kringle__pad{ padding:0 .5rem; }
+}

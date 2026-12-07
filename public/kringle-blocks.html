@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Kringle Blocks — hobochocolate</title>
-<meta name="description" content="A cozy Christmas falling-blocks game in Python. Santa, reindeer, candy canes and the occasional Krampus.">
+<meta name="description" content="A cozy Christmas falling-blocks game. Santa, reindeer, candy canes and the occasional Krampus. Play it here in the browser, or run the Python original.">
 <link rel="canonical" href="https://hobochocolate.com/kringle-blocks">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hobochocolate.com/kringle-blocks">
 <meta property="og:title" content="Kringle Blocks">
-<meta property="og:description" content="A cozy Christmas falling-blocks game in Python.">
+<meta property="og:description" content="A cozy Christmas falling-blocks game. Playable right here in the browser.">
 <meta property="og:image" content="https://hobochocolate.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,6 +24,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/kringle-demo.css">
+<script src="/kringle-demo.js" defer></script>
 
 </head>
 
@@ -48,7 +50,8 @@
       <p class="project-hero__blurb">
         A cozy Christmas falling-blocks game. Santa, reindeer, candy canes,
         presents and Christmas trees tumble down the chimney, and it's your job
-        to stack them into neat rows before they pile up to the top.
+        to stack them into neat rows before they pile up to the top. It's
+        playable right here on this page.
       </p>
       <div class="project-hero__links">
         <a class="source-link" href="https://github.com/HoboChocolate/kringle">
@@ -65,20 +68,69 @@
 <div class="zone zone--paper">
   <div class="wrap">
 
-    <article class="prose">
+    <!-- ============ THE PLAYABLE BIT ============
+         The desktop game, ported from Python + tkinter to canvas.
+         Markup here, behaviour in /kringle-demo.js. -->
+    <section class="demo kringle" id="play" data-kringle tabindex="0"
+             aria-label="Kringle Blocks, playable">
 
-      <div class="shots">
-        <figure class="shot">
-          <img src="/img/kringle-gameplay.png" width="726" height="940" loading="lazy"
-               alt="A game in progress: Christmas pieces stacked in a brick chimney, snow falling behind the board, an elf on a shelf beside the score panel">
-          <figcaption>A game in progress.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="/img/kringle-super-elves.png" width="726" height="940" loading="lazy"
-               alt="The Top 5 Super Elves high score board">
-          <figcaption>The Top 5 Super Elves.</figcaption>
-        </figure>
+      <div class="demo__head">
+        <h2>Have a go</h2>
+        <p>
+          The whole game, running right here — same pieces, same artwork, same
+          Krampus. Click the board to start, then steer with the arrow keys.
+        </p>
       </div>
+
+      <div class="kringle__frame">
+        <canvas width="726" height="940"
+                aria-label="The Kringle Blocks board, in a brick chimney, with a score panel beside it"></canvas>
+        <input class="kringle__name" data-kringle-name type="text" maxlength="12"
+               autocomplete="off" spellcheck="false" hidden
+               aria-label="Your name, for the Top 5 Super Elves">
+        <p class="kringle__loading">Lighting the fire&hellip;</p>
+      </div>
+
+      <!-- On a phone the board fills the width and the side panel is cropped
+           off, so its numbers are repeated here as ordinary text. -->
+      <div class="kringle__readout">
+        <div class="kringle__stat"><span>Score</span><b data-stat="score">0</b></div>
+        <div class="kringle__stat"><span>Lines</span><b data-stat="lines">0</b></div>
+        <div class="kringle__stat"><span>Level</span><b data-stat="level">1</b></div>
+        <div class="kringle__stat"><span>Best</span><b data-stat="best">0</b></div>
+        <div class="kringle__stat"><span>Mode</span><b data-stat="mode">Nice</b></div>
+        <div class="kringle__stat kringle__stat--next">
+          <span>Next</span>
+          <canvas data-next width="110" height="52" aria-label="The next shape"></canvas>
+        </div>
+      </div>
+
+      <div class="kringle__pad">
+        <button type="button" data-key="left" aria-label="Move left">&#9664;<small>Move</small></button>
+        <button type="button" data-key="rotate" aria-label="Rotate">&#10227;<small>Rotate</small></button>
+        <button type="button" data-key="right" aria-label="Move right">&#9654;<small>Move</small></button>
+        <button type="button" data-key="down" aria-label="Drop a step">&#9660;<small>Step</small></button>
+        <button type="button" data-key="slam" aria-label="Chimney slam">&#10515;<small>Slam</small></button>
+        <button type="button" data-key="pause" aria-label="Pause">&#9208;<small>Pause</small></button>
+      </div>
+
+      <p class="kringle__hint">
+        <kbd>&larr;</kbd> <kbd>&rarr;</kbd> move, <kbd>&uarr;</kbd> rotates,
+        <kbd>Space</kbd> is a Chimney Slam, <kbd>N</kbd> switches Naughty and Nice,
+        <kbd>F</kbd> fills the screen. A game controller works too, rumble and all.
+        Your Top 5 scores are kept in this browser.
+      </p>
+
+      <noscript>
+        <p class="demo__nojs">
+          The game needs JavaScript. Everything below works without it, and the
+          Python original on GitHub doesn't need a browser at all.
+        </p>
+      </noscript>
+
+    </section>
+
+    <article class="prose">
 
       <h2>The pieces</h2>
       <p>
@@ -120,10 +172,25 @@
         Super Elf, with your name saved on the Top 5 list.
       </p>
 
-      <h2>Playing it</h2>
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/kringle-gameplay.png" width="726" height="940" loading="lazy"
+               alt="A game in progress: Christmas pieces stacked in a brick chimney, snow falling behind the board, an elf on a shelf beside the score panel">
+          <figcaption>The desktop game, in progress.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/kringle-super-elves.png" width="726" height="940" loading="lazy"
+               alt="The Top 5 Super Elves high score board">
+          <figcaption>The Top 5 Super Elves.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Running the real thing</h2>
       <p>
-        You need Python 3 with tkinter, which most systems already have. The
-        newest step file is always the current game:
+        The game on this page is a port. The original is a Python program you run
+        on your own machine, and that's the one in the repo. You need Python 3
+        with tkinter, which most systems already have. The newest step file is
+        always the current game:
       </p>
       <pre><code>python3 kringle_step9.py</code></pre>
       <p>
@@ -142,6 +209,15 @@
         high scores, controller support, fullscreen and Krampus. If you want to
         see how a small game actually comes together, that progression is more
         useful than the finished file.
+      </p>
+      <p>
+        The web version came last. tkinter is the one thing that won't follow you
+        into a browser, so the game was translated function by function onto an
+        HTML canvas — the rules, the numbers and the artwork are all the same
+        ones. The scores moved from a text file into the browser's own storage,
+        the sounds became ordinary audio files, and the controller is read
+        through the browser instead of pygame. Everything else reads much the
+        same in both languages, which was the interesting part.
       </p>
       <p>
         Designed at the kitchen table with a very demanding playtester. The
