@@ -45,6 +45,7 @@ html{
 
 body{
   margin:0;
+  position:relative;   /* so the kernel layer can measure the page */
   background:var(--paper);
   color:var(--ink);
   font-family:"Archivo", system-ui, sans-serif;
@@ -711,3 +712,44 @@ footer{
   font-size:.9375rem;
 }
 .project-foot a{ color:var(--foil-deep); text-underline-offset:3px; }
+
+/* ---------- corn kernels ----------
+
+   Three of them, dropped at random into the lower two-thirds of the
+   page on each load, by /kernels.js. The layer sits under the zones
+   and ignores the pointer, so nothing here can get in the way of
+   reading or clicking.
+
+   multiply means the drawing darkens the paper rather than sitting
+   on top of it. That is why kernel.svg is painted in warm mid-tones
+   and not in the near-white of a real cooked kernel: white multiplied
+   over #FAF6F0 is no change at all, and the kernel would vanish.
+   --------------------------------------------------------------- */
+
+.kernels{
+  position:absolute;
+  left:0;
+  right:0;
+  z-index:0;            /* above the page background, under every zone */
+  overflow:hidden;      /* a kernel near the edge is cropped, not scrolled to */
+  pointer-events:none;
+  contain:paint;
+}
+
+.kernel{
+  --kernel-size:30;     /* height in vmin. kernels.js reads this number. */
+  position:absolute;
+  opacity:.2;
+  mix-blend-mode:multiply;
+  transform:translate(-50%,-50%);
+}
+
+/* On a phone the viewport is narrow enough that 30vmin reads small. */
+@media (max-width:640px){
+  .kernel{ --kernel-size:34; }
+}
+
+/* Paper is expensive and the joke does not survive a printer. */
+@media print{
+  .kernels{ display:none; }
+}
