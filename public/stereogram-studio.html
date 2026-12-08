@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Stereogram Studio — hobochocolate</title>
+<meta name="description" content="A Python desktop app that turns two photographs into stereo cards, anaglyphs and 3D gifs — and hides typed words inside a Magic-Eye autostereogram.">
+<link rel="canonical" href="https://hobochocolate.com/stereogram-studio">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobochocolate.com/stereogram-studio">
+<meta property="og:title" content="Stereogram Studio">
+<meta property="og:description" content="Stereo cards, anaglyphs, 3D gifs and Magic-Eye autostereograms, from a desktop window.">
+<meta property="og:image" content="https://hobochocolate.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1A12'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23C9A227'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23C9A227'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="zone zone--dark">
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="topbar__mark" href="/">hobochocolate</a>
+      <nav class="topbar__links">
+        <a href="/#projects">Projects</a>
+        <a href="/#animations">Animations</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <a class="project-hero__back" href="/#projects">&larr; All projects</a>
+      <h1>Stereogram Studio</h1>
+      <p class="project-hero__blurb">
+        Two photographs of the same thing, taken a few inches apart, become a
+        stereo card you can cross your eyes at, an anaglyph for red-and-blue
+        glasses, or a 3D gif that rocks gently back and forth. It also hides
+        typed words inside a Magic-Eye autostereogram, and will fake the whole
+        effect from a single flat photograph if that's all you have.
+      </p>
+      <div class="project-hero__links">
+        <a class="source-link" href="https://github.com/HoboChocolate/stereogram-studio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.4 4.6 12l4.6 4.6-1.4 1.4L1.8 12 7.8 6zm5.6 0L19.4 12l-4.6 4.6 1.4 1.4L22.2 12 16.2 6z"/></svg>
+          Source on GitHub
+        </a>
+        <span class="project-hero__tags">Python &nbsp;&middot;&nbsp; PySide6 &nbsp;&middot;&nbsp; Desktop</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="zone zone--paper">
+  <div class="wrap">
+
+    <article class="prose">
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/stereogram-light.png" width="1460" height="920" loading="lazy"
+               alt="Stereogram Studio in its light theme: a sidebar of picture adjustments on the left, a side-by-side stereo card in the middle, and view, stereo window and export controls on the right">
+          <figcaption>Light theme, with a finished parallel card in the middle.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/stereogram-dark.png" width="1460" height="920" loading="lazy"
+               alt="The same window in its dark theme, the same blue running through it">
+          <figcaption>Dark theme. <code>Ctrl+T</code> switches.</figcaption>
+        </figure>
+      </div>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>Takes two photographs and works out by itself which one your left
+            eye took and which one your right did</li>
+        <li>Straightens the pair &mdash; rotation, tilt and the scale drift you
+            always get shooting hand-held</li>
+        <li>Exports a parallel card, a cross-eyed card, an anaglyph in any of
+            seven styles, a wiggle GIF, or the two eyes as separate files</li>
+        <li>Turns a <em>single</em> flat photograph into a 3D gif using an
+            estimated depth map</li>
+        <li>Hides typed words in a Magic-Eye autostereogram, or sets them as
+            real floating 3D lettering</li>
+        <li>Lays finished cards out on a contact sheet for printing</li>
+        <li>Basic photo adjustments &mdash; brightness, contrast, saturation,
+            warmth, gamma, sharpening, straightening &mdash; applied to both
+            eyes equally, so the pair never drifts apart</li>
+        <li>A command line for doing all of it in batches</li>
+      </ul>
+
+      <h2>Getting left and right the right way round</h2>
+      <p>
+        This is the part that matters most, because getting it backwards turns
+        the picture inside out &mdash; near things look far away, and your eyes
+        fight it without being able to tell you why.
+      </p>
+      <p>
+        The strongest clue is depth agreement. A depth model says which parts of
+        the scene are near; in a genuine left-eye image, near things sit further
+        right than they do in the right-eye image. Correlate the two and the
+        sign of the answer tells you which is which, without assuming anything
+        about what was photographed. The app also reads filenames and EXIF
+        capture times, and falls back on the assumption that the bottom of a
+        frame is nearer than the top &mdash; which is a genuinely weak guess,
+        and is labelled as one.
+      </p>
+      <p>
+        So the confidence figure it shows you is honest, and when it's low it
+        says so. The quickest check is the wiggle view: if the scene turns
+        inside out as it rocks, press <code>X</code>. Your eyes settle it in
+        about two seconds, which is faster than any amount of cleverness.
+      </p>
+
+      <h2>From one photograph, and from nothing at all</h2>
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/stereogram-text.jpg" width="1460" height="920" loading="lazy"
+               alt="The Text tab showing a Magic-Eye autostereogram of coloured dots with two convergence guide dots above it">
+          <figcaption>A Magic-Eye autostereogram with the words hidden inside.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/stereogram-single.png" width="1460" height="920" loading="lazy"
+               alt="The Single Photo tab, with one photograph loaded and depth and motion controls beside it">
+          <figcaption>One flat photograph on its way to becoming a 3D gif.</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        The single-photo tab guesses how far away everything is, then invents
+        the viewpoints your other eye never had &mdash; sliding pixels sideways
+        in proportion to their nearness and filling in the strips that get
+        uncovered from behind foreground edges. The depth model is about 100 MB,
+        downloads once, and then runs offline on the processor in a few seconds
+        a picture.
+      </p>
+      <p>
+        The text tab needs no photograph at all. It builds a depth map out of
+        the letters themselves and then generates the dot pattern around it, so
+        the words are genuinely in the image rather than drawn on top of it. The
+        two dots above the picture are convergence guides: let them drift
+        together into a third dot in the middle and the whole thing snaps into
+        focus.
+      </p>
+
+      <h2>The window itself</h2>
+      <p>
+        Every tab is laid out the same way: what the picture looks like on the
+        left, the picture in the middle, how the 3D gets built and exported on
+        the right. Splitting the controls in two means neither side is a column
+        you have to scroll through hunting for the thing you wanted, and the
+        image gets the room it deserves. Either sidebar folds away when the
+        screen is tight.
+      </p>
+      <p>
+        Light and dark are both built round the same blue, and it remembers
+        which you chose. The first time you open it, it follows whatever your
+        desktop is already set to.
+      </p>
+      <p>
+        One small thing I'm oddly pleased with: the sliders ignore the mouse
+        wheel. Rolling the wheel down a panel of controls used to drag whichever
+        slider happened to be under the pointer, which meant scrolling could
+        quietly change your picture on the way past. Now the wheel only ever
+        scrolls, and the controls only move when you actually mean to move them.
+      </p>
+
+      <h2>Running it</h2>
+      <p>Python 3 on Linux, macOS or Windows. Then:</p>
+      <pre><code>./run.sh</code></pre>
+      <p>
+        First run builds a virtual environment and fetches the dependencies,
+        which takes a minute; after that it starts straight away. Developed and
+        tested on Linux Mint, where Qt also wants
+        <code>sudo apt install libxcb-cursor0</code> if it complains on startup.
+      </p>
+      <p>For batch work there's a command line:</p>
+      <pre><code>python -m stereostudio.cli card   L.jpg R.jpg -o card.jpg
+python -m stereostudio.cli wiggle L.jpg R.jpg -o wig.gif
+python -m stereostudio.cli text   'HOBO' -o magiceye.png</code></pre>
+
+      <h2>A note on the pictures above</h2>
+      <p>
+        The scene in the screenshots is a synthetic one &mdash; a few shaded
+        blocks and spheres on a checkerboard floor, generated along with a
+        matching depth map so the two eyes genuinely disagree the way a real
+        pair would. It isn't a photograph, and it's there because it shows the
+        depth cues clearly at screenshot size. The app read it through exactly
+        the same path your own pictures take, and worked out left from right on
+        its own.
+      </p>
+
+    </article>
+
+    <div class="project-foot">
+      <a href="/metals-tracker">&larr; Metals Tracker</a>
+      <a href="/boomerjuke">BoomerJuke &rarr;</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 hobochocolate</span>
+      <span>No frameworks, no trackers.</span>
+    </footer>
+
+  </div>
+</div>
+
+<script src="/kernels.js" defer></script>
+
+</body>
+</html>
