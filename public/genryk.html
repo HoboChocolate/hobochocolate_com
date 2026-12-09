@@ -116,8 +116,8 @@
 
       <h2>Weather that makes sense</h2>
       <p>
-        Temperature is latitude, minus height. Rainfall is the part I enjoyed
-        most: air is marched across the map along prevailing winds — trade
+        Temperature is latitude, minus height. Rainfall is the part I kept
+        sending back for another pass: air is marched across the map along prevailing winds — trade
         easterlies in the tropics, westerlies in the middle latitudes — picking
         up moisture over water and dumping it wherever the ground rises.
       </p>
@@ -152,6 +152,24 @@
         coastlines are redrawn around it. That's where the coves come from.
       </p>
 
+      <figure class="shot">
+        <img src="/img/genryk-zoom.jpg" width="1396" height="440" loading="lazy"
+             alt="The same piece of coastline at three magnifications: a whole island, then a bay full of inlets, then a close shoreline with a single islet offshore">
+        <figcaption>The same stretch of coast at 8&times;, 28&times; and 96&times;.</figcaption>
+      </figure>
+
+      <p>
+        It goes to 128&times;, and the ceiling turned out not to be where I expected.
+        The noise was never the limit — it can be asked for detail at any
+        coordinate, so it would happily keep going. What ran out first was
+        everything measured <em>on the grid</em>. How far inland a beach
+        reaches is worked out per cell, so a magnified shore ended up with a
+        waterline full of coves and a ruler-straight stripe of sand behind it.
+        Those edges now get broken up by the same noise that makes the coast,
+        so they fray along with it. Past about 128&times; the biomes genuinely
+        have nothing more to say, and you are looking at one very large beach.
+      </p>
+
       <h2>Using it</h2>
       <p>
         There's a sidebar of sliders — sea level, continent size, roughness,
@@ -162,12 +180,54 @@
         for full screen.
       </p>
       <p>
-        Two tools sit on top of the map. <strong>Border</strong> draws a
-        political boundary point by point, each one in its own colour.
-        <strong>Label</strong> drops a name wherever you click. A saved map is
-        a few hundred bytes of JSON — the seed, the slider settings and your
-        borders and labels — because the world itself can always be grown again
-        from the seed. There's a PNG export for when you want the picture.
+        Two tools sit on top of the map. <strong>Country</strong> draws a
+        border point by point and closes it into a country, each in its own
+        colour. <strong>Label</strong> drops a name wherever you click. A saved
+        map is a few hundred bytes of JSON — the seed, the slider settings,
+        your borders and the names you gave them — because the world itself can
+        always be grown again from the seed. There's a PNG export for when you
+        want the picture.
+      </p>
+
+      <h2>Carving it up</h2>
+      <p>
+        Close a border and it becomes a country, and a panel opens reporting
+        what is actually inside it. Not what you told it — what the simulation
+        put there. The outline is filled in on the cell grid, and everything
+        else is counted from that: the biome mix, how big it is as a share of
+        the continent, how much of it is coast, how many separate lakes it
+        holds, how many rivers reach the sea inside its borders, whether it
+        happens to own the highest ground on the continent.
+      </p>
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/genryk-countries.jpg" width="1400" height="875" loading="lazy"
+               alt="The continent divided into three named countries, each washed in its own colour with its name across it: Westmarch, Rykeria and Sunder">
+          <figcaption>Three countries, named and measured.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/genryk-country-panel.jpg" width="1160" height="868" loading="lazy"
+               alt="The country panel open over the map, showing a name field, the size as a percentage of the continent, bars for each biome, and a short list of facts">
+          <figcaption>What the panel knows without being told.</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        The facts at the bottom are picked rather than listed. Each one carries
+        a weight for how distinctive it is, and only the strongest two or three
+        get shown, so a landlocked country says so instead of reciting an
+        average rainfall nobody asked about. Only the name and the notes are
+        saved. Everything else is measured again whenever the world changes,
+        which means the same border over a new seed honestly reports the new
+        ground underneath it rather than remembering what used to be there.
+      </p>
+      <p>
+        All I asked for was that the name show up on the big map, which turned
+        out to have a wrinkle in it: the name sits at the point furthest inside
+        the country, not at its centre. Draw a country curved around a bay and
+        its centre is out in the water, which is exactly where its name would
+        have floated.
       </p>
 
       <h2>Running it</h2>
@@ -184,12 +244,17 @@ python3 main.py</code></pre>
 
       <h2>Where it's going</h2>
       <p>
-        This is the boilerplate — the part that had to be solid before anything
-        fun could sit on it. The generator never imports pygame, so it can be
-        driven from a script or a future game without opening a window, which
-        was deliberate. Next up is probably settlements: score every cell on
-        fresh water, flat ground and access to the coast, then drop towns on
-        the best spots. Ryker has ideas beyond that, and they're his to tell.
+        The generator never imports pygame, so it can be driven from a script
+        or a future game without opening a window &mdash; that separation was
+        there from the start. The idea I most want next is measuring a
+        coastline: trace a
+        stretch, get its length, then zoom in and measure the same stretch
+        again and watch it come back longer. That is the coastline paradox, and
+        a map with real detail at every scale turns out to be a decent
+        instrument for demonstrating it. After that, settlements — score every
+        cell on fresh water, flat ground and access to the coast, then drop
+        towns on the best spots. Ryker has ideas beyond that, and they're his
+        to tell.
       </p>
 
     </article>
