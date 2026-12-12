@@ -2,10 +2,12 @@
    hobochocolate.com
    Shared by index.html and 404.html. No frameworks. Edit anything.
 
-   The page runs from dark to light: a cocoa "zone" at the top
-   that fades out to nothing, over a pale paper background.
+   The page is dark throughout: a cocoa "zone" at the top that
+   fades out to nothing, over a deeper cocoa page beneath it.
    Text colour is set per zone, not per element — see
-   .zone--dark and .zone--paper below.
+   .zone--dark and .zone--paper below. The "paper" names are kept
+   because every page and rule already refers to them; only the
+   six values below changed when the site went dark.
    ========================================================== */
 
 :root{
@@ -17,19 +19,19 @@
   --cocoa-shade: #3B2310;  /* bottom of a segment, where it falls away */
 
   /* the light end */
-  --paper:       #FAF6F0;  /* near-white, faintly warm */
-  --paper-warm:  #F1E8DC;  /* raised panels on paper */
-  --paper-edge:  #E2D5C4;  /* hairlines on paper */
+  --paper:       #17100B;  /* the page itself, below the fade */
+  --paper-warm:  #241711;  /* raised panels: code, shots, callouts */
+  --paper-edge:  #3A281D;  /* hairlines and rules */
 
   /* text */
   --milk:        #F4EAE0;  /* main text on cocoa */
   --chalk:       #BCA794;  /* secondary text on cocoa */
-  --ink:         #2A1A12;  /* main text on paper */
-  --ink-soft:    #6B5848;  /* secondary text on paper */
+  --ink:         #F2E8DE;  /* main text below the fade */
+  --ink-soft:    #B8A795;  /* secondary text below the fade */
 
   /* the one accent */
   --foil:        #C9A227;  /* gold, on dark */
-  --foil-deep:   #8A6E12;  /* gold that stays legible on paper */
+  --foil-deep:   #D9A62E;  /* gold that stays legible below the fade */
 
   --measure: 62ch;
   --edge: clamp(1.25rem, 5vw, 5rem);
@@ -40,7 +42,7 @@
 
 html{
   scroll-behavior:smooth;
-  color-scheme:light;
+  color-scheme:dark;
 }
 
 body{
@@ -753,3 +755,85 @@ footer{
 @media print{
   .kernels{ display:none; }
 }
+
+/* ==========================================================
+   WHO I AM, AND HOW I TEST
+   Added when the site went dark. The hero now says who's
+   behind it and what he's looking for, because a stranger
+   landing here used to learn neither.
+   ========================================================== */
+
+/* the line above the name */
+.hero__who{
+  margin:0 0 .9rem;
+  font-size:.82rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--foil);
+}
+
+.hero__actions{ display:flex; flex-wrap:wrap; gap:.65rem; }
+
+/* second button: outlined, so it doesn't compete with the first */
+.button--quiet{
+  background:transparent;
+  color:var(--milk);
+  border:1px solid rgba(244,234,224,.35);
+}
+.button--quiet:hover{ border-color:var(--foil); color:var(--foil); }
+
+/* seeking / working in / learning */
+.status{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap:1.1rem 2rem;
+  margin:2rem 0 0;
+  padding-top:1.4rem;
+  border-top:1px solid rgba(244,234,224,.14);
+  max-width:var(--measure);
+}
+.status dt{
+  font-size:.74rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--chalk);
+  margin-bottom:.3rem;
+}
+.status dd{ margin:0; color:var(--milk); }
+
+/* the testing band, between the hero and the projects */
+.testing{ padding-block:clamp(2rem,6vh,4rem) 0; }
+
+.testing__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap:1.5rem 2.5rem;
+  align-items:start;
+}
+.testing__words p{ margin:0 0 1rem; color:var(--chalk); max-width:52ch; }
+.testing__words p:last-child{ margin-bottom:0; }
+
+/* a defect report, shown as the plain text it really is */
+.defect{
+  margin:0;
+  padding:1.1rem 1.2rem;
+  background:var(--cocoa-deep);
+  border:1px solid var(--paper-edge);
+  border-radius:calc(var(--radius) - 6px);
+  overflow-x:auto;              /* long lines scroll rather than squash the page */
+  font-size:.8rem;
+  line-height:1.75;
+  color:var(--milk);
+  white-space:pre;
+}
+.defect code{ font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.defect__id{ color:var(--foil); }
+.defect__k{ color:var(--chalk); }
+
+/* what I caught in a project, inside its segment */
+.segment__caught{
+  border-left:2px solid var(--foil);
+  padding-left:.8rem;
+  font-size:.92rem;
+}
+.segment__caught strong{ color:var(--milk); font-weight:600; }

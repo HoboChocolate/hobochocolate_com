@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>hobochocolate — small programs and cartoons</title>
-<meta name="description" content="Projects, experiments, cartoons and notes from someone learning to build software the slow way.">
+<meta name="description" content="Randolph J Johnson — QA, software testing and technical support. Small Python programs, the defects I caught in them, and some cartoons.">
 <link rel="canonical" href="https://hobochocolate.com/">
 
 <!-- How the site looks when someone pastes the link somewhere. -->
@@ -43,6 +43,7 @@
     <header class="topbar">
       <a class="topbar__mark" href="/">hobochocolate</a>
       <nav class="topbar__links">
+        <a href="#testing">How I test</a>
         <a href="#projects">Projects</a>
         <a href="#animations">Animations</a>
         <a href="#about">About</a>
@@ -53,13 +54,69 @@
     <!-- ============ HERO ============
          Swap the blurb for your own two lines. Keep it short. -->
     <section class="hero">
+      <p class="hero__who">Randolph J Johnson &nbsp;&middot;&nbsp; Billings, Montana</p>
       <h1 class="hero__name"><span>hobo</span><span>chocolate</span></h1>
       <div class="hero__rule"></div>
       <p class="hero__blurb">
-        I build small programs for my Family, mostly in Python, hopefully Fun and Useful.
-        <em>This is where they live, along with the cartoons and notes on what broke along the way.</em>
+        I find what's broken and write down exactly why. Aircraft avionics in the Marine
+        Corps, a bank's support desk, four years on an ambulance &mdash; and now software.
+        <em>This is where the small programs live, along with the cartoons and notes on what broke along the way.</em>
       </p>
-      <a class="button" href="#projects">See the projects</a>
+      <div class="hero__actions">
+        <a class="button" href="#projects">See the projects</a>
+        <a class="button button--quiet" href="https://github.com/HoboChocolate">GitHub</a>
+      </div>
+      <dl class="status">
+        <div>
+          <dt>Looking for</dt>
+          <dd>QA, software testing or technical support &mdash; remote, part-time or contract</dd>
+        </div>
+        <div>
+          <dt>Working in</dt>
+          <dd>Python, Linux, Git</dd>
+        </div>
+        <div>
+          <dt>Learning</dt>
+          <dd>Harvard CS50, properly this time</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ HOW I TEST ============
+         The defect below is a real one, from the metals tracker.
+         Only add another when there's a real one to add. -->
+    <section class="testing" id="testing">
+
+      <div class="section-head">
+        <h2>How I test</h2>
+        <p>Mostly I catch the small visual things nobody else notices.</p>
+      </div>
+
+      <div class="testing__grid">
+        <div class="testing__words">
+          <p>
+            A window an inch too tall for the screen. A number that overlaps its
+            label at one font size. A panel that's fine on my monitor and unusable
+            on someone else's laptop.
+          </p>
+          <p>
+            Each project keeps a note of what went wrong, written the way a defect
+            report is written: steps, expected, actual, impact, fix &mdash; and
+            whether the fix broke anything else.
+          </p>
+        </div>
+        <pre class="defect"><code><span class="defect__id">METALS-01 &middot; fixed 2026-12-09</span>
+<span class="defect__k">steps  </span> open the app on a 1024&times;600 screen
+<span class="defect__k">expect </span> window fits, every control reachable
+<span class="defect__k">actual </span> 785px window on a 600px screen, and the
+         minimum size blocked shrinking it
+<span class="defect__k">impact </span> settings and Edit holdings unreachable
+<span class="defect__k">fix    </span> measure the screen before layout; one
+         scale drives fonts, cards, gaps, window
+<span class="defect__k">regress</span> 1920&times;1080 pixel-identical before and
+         after &middot; 1366&times;768 &rarr; 0.84 &middot; 1024&times;600 &rarr; 0.62</code></pre>
+      </div>
+
     </section>
 
     <!-- ============ PROJECTS ============
@@ -81,6 +138,7 @@
                alt="Kringle Blocks: Christmas pieces stacking up in a brick chimney, with an elf on a shelf beside the score panel" loading="lazy">
           <h3>Kringle Blocks</h3>
           <p>A Christmas themed block-stacking puzzle game written in Python and designed with a very demanding playtester.</p>
+          <p class="segment__caught"><strong>Caught:</strong> at 45 pixels a square the window came out 726&times;940 and was fixed-size, so on a 1366&times;768 laptop the bottom of the board and the whole side panel were unreachable. It now measures the screen first and takes the largest square size that divides 45 exactly, so the piece art still cuts cleanly.</p>
           <div class="segment__meta">Python</div>
         </a>
 
@@ -104,6 +162,7 @@
                alt="Metals Tracker: live gold, silver and platinum prices in a dark-themed window" loading="lazy">
           <h3>Metals Tracker</h3>
           <p>A desktop app for keeping an eye on precious metal prices, with a tidy little dashboard of what I'm watching.</p>
+          <p class="segment__caught"><strong>Caught:</strong> the window opened taller than a 1024&times;600 laptop screen, and its own minimum size stopped it being shrunk to fit, putting the settings and the Edit holdings button out of reach. It now measures the screen before laying anything out.</p>
           <div class="segment__meta">Python &nbsp;&middot;&nbsp; Desktop</div>
         </a>
 
