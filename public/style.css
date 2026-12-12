@@ -2,10 +2,12 @@
    hobochocolate.com
    Shared by index.html and 404.html. No frameworks. Edit anything.
 
-   The page runs from dark to light: a cocoa "zone" at the top
-   that fades out to nothing, over a pale paper background.
+   The page is dark throughout: a cocoa "zone" at the top that
+   fades out to nothing, over a deeper cocoa page beneath it.
    Text colour is set per zone, not per element — see
-   .zone--dark and .zone--paper below.
+   .zone--dark and .zone--paper below. The "paper" names are kept
+   because every page and rule already refers to them; only the
+   six values below changed when the site went dark.
    ========================================================== */
 
 :root{
@@ -17,19 +19,20 @@
   --cocoa-shade: #3B2310;  /* bottom of a segment, where it falls away */
 
   /* the light end */
-  --paper:       #FAF6F0;  /* near-white, faintly warm */
-  --paper-warm:  #F1E8DC;  /* raised panels on paper */
-  --paper-edge:  #E2D5C4;  /* hairlines on paper */
+  --paper:       #17100B;  /* the page itself, below the fade */
+  --paper-warm:  #241711;  /* raised panels: code, shots, callouts */
+  --paper-edge:  #3A281D;  /* hairlines and rules */
 
   /* text */
   --milk:        #F4EAE0;  /* main text on cocoa */
   --chalk:       #BCA794;  /* secondary text on cocoa */
-  --ink:         #2A1A12;  /* main text on paper */
-  --ink-soft:    #6B5848;  /* secondary text on paper */
+  --ink:         #F2E8DE;  /* main text below the fade */
+  --ink-soft:    #B8A795;  /* secondary text below the fade */
 
   /* the one accent */
   --foil:        #C9A227;  /* gold, on dark */
-  --foil-deep:   #8A6E12;  /* gold that stays legible on paper */
+  --clay:        #D97757;  /* warm accent for buttons and kickers */
+  --foil-deep:   #D9A62E;  /* gold that stays legible below the fade */
 
   --measure: 62ch;
   --edge: clamp(1.25rem, 5vw, 5rem);
@@ -40,7 +43,7 @@
 
 html{
   scroll-behavior:smooth;
-  color-scheme:light;
+  color-scheme:dark;
 }
 
 body{
@@ -753,3 +756,215 @@ footer{
 @media print{
   .kernels{ display:none; }
 }
+
+/* ==========================================================
+   FIELD NOTES — the landing page only
+   Every class here starts .fn- so none of it can reach the
+   project pages, which keep the chocolate-bar layout above.
+   The page reads as a case file: who I am, how I test, what
+   I caught. Mono text uses whatever the machine already has,
+   so this costs one webfont (Space Grotesk) and no more.
+   ========================================================== */
+
+.fn{ background:var(--paper); color:var(--ink); }
+
+.fn-wrap{
+  width:min(1100px, 100%);
+  margin-inline:auto;
+  padding-inline:var(--edge);
+}
+
+/* a monospace stack that needs no download */
+.fn-mark, .fn-nav, .fn-eyebrow, .fn-status, .fn-defect,
+.fn-tag, .fn-kicker, .fn-head p, .fn-card__links, .fn-foot, .fn-btn{
+  font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* ---- top bar ---- */
+.fn-top{ border-bottom:1px solid var(--paper-edge); }
+.fn-top__inner{
+  display:flex; flex-wrap:wrap; gap:1rem;
+  align-items:center; justify-content:space-between;
+  padding-block:1.15rem;
+}
+.fn-mark{ font-size:.95rem; font-weight:500; text-decoration:none; }
+.fn-mark span{ color:var(--clay); }
+.fn-nav{ display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center; }
+.fn-nav a{ font-size:.82rem; color:var(--ink-soft); text-decoration:none; }
+.fn-nav a:hover{ color:var(--ink); }
+.fn-hire{
+  background:var(--ink); color:var(--paper) !important;
+  padding:.55rem 1rem; border-radius:4px; font-weight:500;
+}
+.fn-hire:hover{ background:var(--clay); }
+
+/* ---- hero ---- */
+.fn-hero{
+  display:flex; flex-wrap:wrap; gap:2rem 3.5rem;
+  align-items:flex-start;
+  padding-block:clamp(2.5rem,7vh,4.5rem) clamp(2rem,5vh,3.5rem);
+}
+.fn-hero__main{ flex:999 1 34rem; min-width:0; }
+
+.fn-eyebrow{
+  margin:0 0 1.4rem; font-size:.8rem;
+  letter-spacing:.04em; color:var(--clay);
+}
+.fn-hero h1{
+  margin:0 0 1.5rem;
+  font-family:"Space Grotesk", system-ui, sans-serif;
+  font-size:clamp(2.1rem, 1.3rem + 2.8vw, 3.4rem);
+  line-height:1.05; font-weight:700; letter-spacing:-.03em;
+  max-width:14em; text-wrap:balance;
+}
+.fn-lede{
+  margin:0 0 1.8rem; font-size:1.1rem; line-height:1.65;
+  color:var(--ink-soft); max-width:34em; text-wrap:pretty;
+}
+
+.fn-actions{ display:flex; flex-wrap:wrap; gap:.7rem; }
+.fn-btn{
+  display:inline-block; font-size:.88rem; font-weight:500;
+  padding:.8rem 1.4rem; border-radius:4px; text-decoration:none;
+  background:var(--clay); color:#1A1008;
+  border:1px solid var(--clay);
+}
+.fn-btn:hover{ filter:brightness(1.08); }
+.fn-btn--quiet{
+  background:transparent; color:var(--ink);
+  border:1px solid var(--paper-edge);
+}
+.fn-btn--quiet:hover{ border-color:var(--clay); color:var(--clay); filter:none; }
+
+/* ---- the status panel ---- */
+.fn-status{
+  flex:1 1 17rem; min-width:0;
+  border:1px solid var(--paper-edge); border-radius:6px;
+  background:var(--paper-warm);
+}
+.fn-status__head{
+  margin:0; padding:.7rem 1.15rem;
+  border-bottom:1px solid var(--paper-edge);
+  font-size:.72rem; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.fn-status dl{ margin:0; padding:1.15rem; display:flex; flex-direction:column; gap:.9rem; }
+.fn-status dl > div{ display:flex; gap:.75rem; font-size:.8rem; }
+.fn-status dt{ flex:0 0 4.6rem; color:var(--ink-soft); }
+.fn-status dd{ margin:0; color:var(--ink); }
+
+/* ---- shared panel + headings ---- */
+.fn-panel{
+  border:1px solid var(--paper-edge); border-radius:10px;
+  background:var(--paper-warm);
+  padding:clamp(1.5rem,3vw,2.25rem);
+}
+.fn-kicker{
+  margin:0 0 .7rem; font-size:.72rem;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--clay);
+}
+.fn-testing{ display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; }
+.fn-testing__words{ flex:1 1 20rem; min-width:0; }
+.fn-testing h2{
+  margin:0 0 1rem;
+  font-family:"Space Grotesk", system-ui, sans-serif;
+  font-size:clamp(1.3rem, 1.05rem + .8vw, 1.8rem);
+  line-height:1.2; font-weight:700; letter-spacing:-.02em;
+  text-wrap:balance;
+}
+.fn-testing__words p:last-child{
+  margin:0; color:var(--ink-soft); line-height:1.7; max-width:48ch;
+}
+
+/* a defect report, shown as the plain text it is */
+.fn-defect{
+  flex:1 1 21rem; min-width:0; margin:0;
+  padding:1.15rem 1.25rem;
+  background:var(--cocoa-deep);
+  border:1px solid var(--paper-edge); border-radius:6px;
+  overflow-x:auto;              /* long lines scroll, rather than widening the page */
+  font-size:.78rem; line-height:1.75;
+  color:var(--ink); white-space:pre;
+}
+.fn-defect__id{ color:var(--foil-deep); }
+.fn-defect__k{ color:var(--ink-soft); }
+
+/* ---- case files ---- */
+.fn-head{
+  display:flex; flex-wrap:wrap; gap:.6rem 1.5rem;
+  align-items:baseline; justify-content:space-between;
+  border-top:1px solid var(--paper-edge);
+  margin-top:clamp(2.5rem,6vh,4rem);
+  padding-top:2rem; margin-bottom:1.6rem;
+}
+.fn-head h2, .fn-about h2{
+  margin:0;
+  font-family:"Space Grotesk", system-ui, sans-serif;
+  font-size:clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+  font-weight:700; letter-spacing:-.02em;
+}
+.fn-head p{ margin:0; font-size:.82rem; color:var(--ink-soft); }
+
+.fn-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+  gap:1.25rem;
+}
+.fn-card{
+  display:flex; flex-direction:column; gap:.75rem;
+  border:1px solid var(--paper-edge); border-radius:8px;
+  background:var(--paper-warm);
+  padding:1.4rem;
+}
+.fn-card__top{
+  display:flex; flex-wrap:wrap; gap:.4rem .8rem;
+  align-items:baseline; justify-content:space-between;
+}
+.fn-card h3{
+  margin:0;
+  font-family:"Space Grotesk", system-ui, sans-serif;
+  font-size:1.2rem; font-weight:700; letter-spacing:-.01em;
+}
+.fn-tag{ font-size:.74rem; color:var(--ink-soft); }
+.fn-card > p{ margin:0; font-size:.94rem; line-height:1.6; color:var(--ink-soft); }
+
+/* only shown where there is a real defect to report */
+.fn-caught{
+  border-left:2px solid var(--foil-deep);
+  padding-left:.85rem;
+  font-size:.88rem !important;
+}
+.fn-caught strong{ color:var(--ink); font-weight:600; }
+
+.fn-card__links{ display:flex; flex-wrap:wrap; gap:1.1rem; margin-top:auto; padding-top:.3rem; }
+.fn-card__links a{ font-size:.8rem; font-weight:500; color:var(--foil-deep); text-decoration:none; }
+.fn-card__links a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+/* ---- about + cartoons ---- */
+.fn-about{
+  display:flex; flex-wrap:wrap; gap:2rem 3rem;
+  border-top:1px solid var(--paper-edge);
+  margin-top:clamp(2.5rem,6vh,4rem);
+  padding-top:2rem;
+}
+.fn-about__words{ flex:999 1 28rem; min-width:0; }
+.fn-about__words p{ margin:1rem 0 0; color:var(--ink-soft); line-height:1.75; max-width:var(--measure); text-wrap:pretty; }
+.fn-cartoons{ flex:1 1 18rem; min-width:0; }
+.fn-cartoons h2{ font-size:1.05rem; }
+.fn-cartoons img{
+  display:block; width:100%; height:auto; margin:.9rem 0;
+  border:1px solid var(--paper-edge); border-radius:6px;
+}
+.fn-cartoons p{ margin:0; font-size:.92rem; line-height:1.65; color:var(--ink-soft); }
+.fn-cartoons a{ color:var(--foil-deep); }
+
+/* ---- foot ---- */
+.fn-foot{
+  display:flex; flex-wrap:wrap; gap:.6rem 1.5rem;
+  align-items:center; justify-content:space-between;
+  border-top:1px solid var(--paper-edge);
+  margin-top:clamp(2.5rem,6vh,4rem);
+  padding-block:1.6rem clamp(2.5rem,6vh,4rem);
+  font-size:.8rem; color:var(--ink-soft);
+}
+.fn-foot a{ color:var(--foil-deep); }
