@@ -968,3 +968,30 @@ footer{
   font-size:.8rem; color:var(--ink-soft);
 }
 .fn-foot a{ color:var(--foil-deep); }
+
+/* a small screenshot at the top of a case file, linking to its page.
+   Capped height with object-fit so six different shapes line up; the
+   top of a window is the recognisable part, so the crop keeps that. */
+.fn-shot{
+  display:block;
+  border:1px solid var(--paper-edge);
+  border-radius:6px;
+  overflow:hidden;
+  background:var(--cocoa-deep);
+  line-height:0;                 /* no descender gap under the image */
+}
+.fn-shot img{
+  display:block;
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  object-position:center top;
+  transition:transform .25s ease, opacity .25s ease;
+}
+.fn-shot:hover img, .fn-shot:focus-visible img{ transform:scale(1.03); opacity:.9; }
+.fn-shot:focus-visible{ outline:2px solid var(--clay); outline-offset:2px; }
+
+@media (prefers-reduced-motion: reduce){
+  .fn-shot img{ transition:none; }
+  .fn-shot:hover img, .fn-shot:focus-visible img{ transform:none; }
+}
