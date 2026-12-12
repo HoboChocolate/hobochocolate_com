@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>hobochocolate — small programs and cartoons</title>
-<meta name="description" content="Randolph J Johnson — QA, software testing and technical support. Small Python programs, the defects I caught in them, and some cartoons.">
+<title>Randolph J Johnson — QA, software testing, technical support</title>
+<meta name="description" content="I find what's broken and write down exactly why. Small Python programs, the defects I caught in them, and some cartoons. Open to remote QA, testing and support work.">
 <link rel="canonical" href="https://hobochocolate.com/">
 
 <!-- How the site looks when someone pastes the link somewhere. -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hobochocolate.com/">
-<meta property="og:title" content="hobochocolate">
-<meta property="og:description" content="Small programs, mostly in Python, plus cartoons. Mostly for people I know.">
+<meta property="og:title" content="Randolph J Johnson — hobochocolate">
+<meta property="og:description" content="I find what's broken and write down exactly why. Small programs, the defects I caught in them, and some cartoons.">
 <meta property="og:image" content="https://hobochocolate.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,258 +23,221 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Space Grotesk is new, for the headings on this page. The mono text uses
+     whatever the machine already has, so it costs nothing to download. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/style.css">
 
 </head>
 
-<body>
+<body class="fn">
 
 <!-- ============================================================
-     THE DARK END
-     Everything in here sits on cocoa. The zone's gradient fades
-     to fully transparent at the bottom, so it dissolves into the
-     pale page underneath instead of stopping on a hard edge.
+     FIELD NOTES
+     The landing page is a case file, not a gallery. Everything
+     here is prefixed .fn- so it can't reach the project pages,
+     which still use the chocolate-bar layout in style.css.
      ============================================================ -->
-<div class="zone zone--dark">
-  <div class="wrap">
 
-    <header class="topbar">
-      <a class="topbar__mark" href="/">hobochocolate</a>
-      <nav class="topbar__links">
-        <a href="#testing">How I test</a>
-        <a href="#projects">Projects</a>
-        <a href="#animations">Animations</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+<header class="fn-top">
+  <div class="fn-wrap fn-top__inner">
+    <a class="fn-mark" href="/">hobochocolate<span>/</span></a>
+    <nav class="fn-nav">
+      <a href="#files">case files</a>
+      <a href="#testing">how I test</a>
+      <a href="#about">about</a>
+      <a class="fn-hire" href="mailto:hello@hobochocolate.com">hire me</a>
+    </nav>
+  </div>
+</header>
 
-    <!-- ============ HERO ============
-         Swap the blurb for your own two lines. Keep it short. -->
-    <section class="hero">
-      <p class="hero__who">Randolph J Johnson &nbsp;&middot;&nbsp; Billings, Montana</p>
-      <h1 class="hero__name"><span>hobo</span><span>chocolate</span></h1>
-      <div class="hero__rule"></div>
-      <p class="hero__blurb">
-        I find what's broken and write down exactly why. Aircraft avionics in the Marine
-        Corps, a bank's support desk, four years on an ambulance &mdash; and now software.
-        <em>This is where the small programs live, along with the cartoons and notes on what broke along the way.</em>
+<main>
+
+  <!-- ============ WHO, AND WHAT I'M AFTER ============ -->
+  <section class="fn-wrap fn-hero">
+    <div class="fn-hero__main">
+      <p class="fn-eyebrow">Randolph J Johnson &nbsp;&middot;&nbsp; Billings, Montana</p>
+      <h1>I find what's broken and write down exactly why.</h1>
+      <p class="fn-lede">
+        Aircraft avionics in the Marine Corps. A bank's internal support desk,
+        where I kept filing corrections to the procedures site. Four years on an
+        ambulance. Now software &mdash; I write the spec, read what the AI
+        produces, find the fault, and send it back with the reason.
       </p>
-      <div class="hero__actions">
-        <a class="button" href="#projects">See the projects</a>
-        <a class="button button--quiet" href="https://github.com/HoboChocolate">GitHub</a>
+      <div class="fn-actions">
+        <a class="fn-btn" href="#files">Read the case files</a>
+        <a class="fn-btn fn-btn--quiet" href="https://github.com/HoboChocolate">github.com/HoboChocolate</a>
       </div>
-      <dl class="status">
-        <div>
-          <dt>Looking for</dt>
-          <dd>QA, software testing or technical support &mdash; remote, part-time or contract</dd>
-        </div>
-        <div>
-          <dt>Working in</dt>
-          <dd>Python, Linux, Git</dd>
-        </div>
-        <div>
-          <dt>Learning</dt>
-          <dd>Harvard CS50, properly this time</dd>
-        </div>
+    </div>
+
+    <aside class="fn-status">
+      <p class="fn-status__head">status</p>
+      <dl>
+        <div><dt>seeking</dt><dd>QA &middot; software testing &middot; technical support</dd></div>
+        <div><dt>terms</dt><dd>remote &middot; part-time or contract</dd></div>
+        <div><dt>stack</dt><dd>Python &middot; Linux &middot; Git &middot; Cloudflare</dd></div>
+        <div><dt>prior</dt><dd>USMC avionics &middot; Wells Fargo &middot; EMT-I</dd></div>
       </dl>
-    </section>
+    </aside>
+  </section>
 
-    <!-- ============ HOW I TEST ============
-         The defect below is a real one, from the metals tracker.
-         Only add another when there's a real one to add. -->
-    <section class="testing" id="testing">
-
-      <div class="section-head">
-        <h2>How I test</h2>
-        <p>Mostly I catch the small visual things nobody else notices.</p>
+  <!-- ============ HOW I TEST ============
+       The report below is a real one. Only swap it for another
+       real one — an invented defect would sink the whole page. -->
+  <section class="fn-wrap" id="testing">
+    <div class="fn-panel fn-testing">
+      <div class="fn-testing__words">
+        <p class="fn-kicker">How I test</p>
+        <h2>Mostly I catch the small visual things nobody else notices.</h2>
+        <p>
+          A window an inch too tall for the screen. A number that overlaps its
+          label at one font size. A panel that is fine on my monitor and unusable
+          on someone else's laptop. Every project here keeps a log of them,
+          written the way a defect report is written: steps, expected, actual,
+          impact, fix &mdash; and whether the fix broke anything else.
+        </p>
       </div>
-
-      <div class="testing__grid">
-        <div class="testing__words">
-          <p>
-            A window an inch too tall for the screen. A number that overlaps its
-            label at one font size. A panel that's fine on my monitor and unusable
-            on someone else's laptop.
-          </p>
-          <p>
-            Each project keeps a note of what went wrong, written the way a defect
-            report is written: steps, expected, actual, impact, fix &mdash; and
-            whether the fix broke anything else.
-          </p>
-        </div>
-        <pre class="defect"><code><span class="defect__id">METALS-01 &middot; fixed 2026-12-09</span>
-<span class="defect__k">steps  </span> open the app on a 1024&times;600 screen
-<span class="defect__k">expect </span> window fits, every control reachable
-<span class="defect__k">actual </span> 785px window on a 600px screen, and the
-         minimum size blocked shrinking it
-<span class="defect__k">impact </span> settings and Edit holdings unreachable
-<span class="defect__k">fix    </span> measure the screen before layout; one
+      <pre class="fn-defect"><code><span class="fn-defect__id">METALS-01 &middot; fixed 2026-12-09</span>
+<span class="fn-defect__k">steps  </span> open the app on a 1024&times;600 screen
+<span class="fn-defect__k">expect </span> window fits; all controls reachable
+<span class="fn-defect__k">actual </span> 785px window on a 600px screen, and
+         the minimum size blocked shrinking it
+<span class="fn-defect__k">impact </span> settings and Edit holdings unreachable
+<span class="fn-defect__k">fix    </span> measure the screen before layout; one
          scale drives fonts, cards, gaps, window
-<span class="defect__k">regress</span> 1920&times;1080 pixel-identical before and
+<span class="fn-defect__k">regress</span> 1920&times;1080 pixel-identical before and
          after &middot; 1366&times;768 &rarr; 0.84 &middot; 1024&times;600 &rarr; 0.62</code></pre>
-      </div>
+    </div>
+  </section>
 
-    </section>
+  <!-- ============ CASE FILES ============
+       A card gets a "Caught" note only when there is a real
+       defect to report. Four of these are still waiting for one;
+       they show no note rather than a placeholder. -->
+  <section class="fn-wrap" id="files">
+    <div class="fn-head">
+      <h2>Case files</h2>
+      <p>six shipped &middot; new ones most weeks</p>
+    </div>
 
-    <!-- ============ PROJECTS ============
-         Each segment: point href at the repo or a detail page.
-         Rewrite the descriptions in your own words. -->
-    <section class="bar-section" id="projects">
+    <div class="fn-grid">
 
-      <div class="section-head">
-        <h2>What I've been working on</h2>
-        <p>New stuff most weeks. Some of them work.</p>
-      </div>
-
-      <h3 class="bar-label">Games a la Hobo</h3>
-
-      <div class="bar">
-
-        <a class="segment" href="/kringle-blocks">
-          <img class="segment__shot" src="/img/kringle-blocks.png" width="684" height="500"
-               alt="Kringle Blocks: Christmas pieces stacking up in a brick chimney, with an elf on a shelf beside the score panel" loading="lazy">
-          <h3>Kringle Blocks</h3>
-          <p>A Christmas themed block-stacking puzzle game written in Python and designed with a very demanding playtester.</p>
-          <p class="segment__caught"><strong>Caught:</strong> at 45 pixels a square the window came out 726&times;940 and was fixed-size, so on a 1366&times;768 laptop the bottom of the board and the whole side panel were unreachable. It now measures the screen first and takes the largest square size that divides 45 exactly, so the piece art still cuts cleanly.</p>
-          <div class="segment__meta">Python</div>
-        </a>
-
-        <a class="segment" href="/jacks-block-shop">
-          <img class="segment__shot" src="/img/jacks-block-shop.png" width="684" height="500"
-               alt="Jack's Block Shop: a sixteen-by-sixteen painting grid beside a cocoa-coloured Minecraft block turning in 3-D" loading="lazy">
-          <h3>Jack's Block Shop</h3>
-          <p>Paint the six sides of a Minecraft block, turn it over in 3-D, then send it into the game. There's a playable one on the page.</p>
-          <div class="segment__meta">Python &nbsp;&middot;&nbsp; Minecraft</div>
-        </a>
-
-
-      </div>
-
-      <h3 class="bar-label">Utilities - Hopefully Useful</h3>
-
-      <div class="bar">
-
-        <a class="segment" href="/metals-tracker">
-          <img class="segment__shot" src="/img/metals-tracker.png" width="520" height="380"
-               alt="Metals Tracker: live gold, silver and platinum prices in a dark-themed window" loading="lazy">
+      <article class="fn-card">
+        <div class="fn-card__top">
           <h3>Metals Tracker</h3>
-          <p>A desktop app for keeping an eye on precious metal prices, with a tidy little dashboard of what I'm watching.</p>
-          <p class="segment__caught"><strong>Caught:</strong> the window opened taller than a 1024&times;600 laptop screen, and its own minimum size stopped it being shrunk to fit, putting the settings and the Edit holdings button out of reach. It now measures the screen before laying anything out.</p>
-          <div class="segment__meta">Python &nbsp;&middot;&nbsp; Desktop</div>
-        </a>
-
-        <a class="segment" href="/stereogram-studio">
-          <img class="segment__shot" src="/img/stereogram-studio.png" width="1368" height="1000"
-               alt="Stereogram Studio: two source photographs labelled left eye and right eye above the finished side-by-side stereo card, with view and export controls in a light blue sidebar" loading="lazy">
-          <h3>Stereogram Studio</h3>
-          <p>Two photographs taken a few inches apart become a stereo card, an anaglyph, or a 3D gif. It also hides typed words inside a Magic-Eye picture.</p>
-          <div class="segment__meta">Python &nbsp;&middot;&nbsp; Desktop</div>
-        </a>
-
-        <a class="segment" href="/boomerjuke">
-          <img class="segment__shot" src="/img/boomerjuke-card.png" width="684" height="500"
-               alt="BoomerJuke: a jukebox music player ringed in orange neon, with a huge now-playing panel and oversized Previous, Pause, Stop and Next buttons" loading="lazy">
-          <h3>BoomerJuke</h3>
-          <p>A 1950s jukebox for the music already on your computer. Neon rail, chrome rim, and text big enough to read from the next room.</p>
-          <div class="segment__meta">Python &nbsp;&middot;&nbsp; Desktop</div>
-        </a>
-
-        <a class="segment" href="/genryk">
-          <img class="segment__shot" src="/img/genryk.jpg" width="1230" height="900"
-               alt="A generated continent seen from above: green forests, a pale desert interior, snow-capped peaks and rivers running to the sea, with islands off the west coast" loading="lazy">
-          <h3>GenRyk</h3>
-          <p>A sandbox continent generator. Roll a seed and it grows a coastline, mountains, rivers and biomes that all agree with each other. Carve it into countries and it tells you what's in them. My son's idea.</p>
-          <div class="segment__meta">Python &nbsp;&middot;&nbsp; Sandbox</div>
-        </a>
-
-      </div>
-
-    </section>
-
-  </div>
-</div>
-
-<!-- ============================================================
-     THE LIGHT END
-     Paper background, dark text. Everything below the fade.
-     ============================================================ -->
-<div class="zone zone--paper">
-  <div class="wrap">
-
-    <!-- ============ ANIMATIONS ============
-         Another bar, same as the projects one. To add a film:
-         copy a segment, drop the .mp4 in /anim/, a poster frame
-         in /img/, and give it a page like /vegan-escape.
-         Keep the "more coming" slab last. -->
-    <section class="bar-section" id="animations">
-
-      <div class="section-head">
-        <h2>Animations</h2>
-        <p>The Hobo Animates. He never said well.</p>
-      </div>
-
-      <h3 class="bar-label">Cartoons</h3>
-
-      <div class="bar">
-
-        <a class="segment" href="/vegan-escape">
-          <img class="segment__shot" src="/img/vegan-escape-poster.jpg" width="1280" height="720"
-               alt="Vegan Escape: a gaunt man sitting astride a dairy cow outside a Chicken Barrel drive-thru, a menu board beside them" loading="lazy">
-          <h3>Vegan Escape</h3>
-          <p>A man and his hunger form a new friendship. Twenty-two seconds, with sound, and no cows harmed.</p>
-          <div class="segment__meta">0:22 &nbsp;&middot;&nbsp; Sound</div>
-        </a>
-
-        <div class="segment segment--open">
-          <p>
-            More on the way &mdash; there are others scattered across a few
-            drives, and new ones in progress. They'll land here as they're
-            finished.
-          </p>
+          <span class="fn-tag">python &middot; tkinter</span>
         </div>
+        <p>Live gold, silver, platinum and palladium prices in a desktop dashboard. No API key needed.</p>
+        <p class="fn-caught"><strong>Caught:</strong> the window opened taller than a 1024&times;600 laptop screen, and its own minimum size stopped it being shrunk to fit &mdash; settings and Edit holdings were out of reach. Now the screen is measured before layout, and one scale factor drives every size.</p>
+        <div class="fn-card__links">
+          <a href="/metals-tracker">what it does &rarr;</a>
+          <a href="https://github.com/HoboChocolate/precious-metals-tracker">read the code &rarr;</a>
+        </div>
+      </article>
 
-      </div>
+      <article class="fn-card">
+        <div class="fn-card__top">
+          <h3>Kringle Blocks</h3>
+          <span class="fn-tag">python</span>
+        </div>
+        <p>A Christmas block-stacking puzzle, designed with a very demanding playtester.</p>
+        <p class="fn-caught"><strong>Caught:</strong> at 45 pixels a square the window came out 726&times;940 and was fixed-size, so on a 1366&times;768 laptop the bottom of the board and the whole side panel were unreachable. Now the screen is measured first and the largest square size that divides 45 exactly is used &mdash; 45, 36, 30, 27, 24, 21, 18 or 15 &mdash; so the piece art still cuts cleanly. 1366&times;768 gives a 514&times;640 window; 1920&times;1080 renders pixel-for-pixel as before.</p>
+        <div class="fn-card__links">
+          <a href="/kringle-blocks">what it does &rarr;</a>
+          <a href="https://github.com/HoboChocolate/kringle">read the code &rarr;</a>
+        </div>
+      </article>
 
-    </section>
+      <article class="fn-card">
+        <div class="fn-card__top">
+          <h3>Jack's Block Shop</h3>
+          <span class="fn-tag">python &middot; minecraft</span>
+        </div>
+        <p>Paint the six sides of a Minecraft block, turn it over in 3-D, then send it into the game. There's a playable one on the page.</p>
+        <div class="fn-card__links">
+          <a href="/jacks-block-shop">what it does &rarr;</a>
+          <a href="https://github.com/HoboChocolate/jacksblockshop">read the code &rarr;</a>
+        </div>
+      </article>
 
-    <!-- ============ ABOUT + CONTACT ============ -->
-    <section class="closing">
+      <article class="fn-card">
+        <div class="fn-card__top">
+          <h3>Stereogram Studio</h3>
+          <span class="fn-tag">python</span>
+        </div>
+        <p>Two photographs taken a few inches apart become a stereo card, an anaglyph or a 3D gif. It also hides typed words inside a Magic-Eye picture.</p>
+        <div class="fn-card__links">
+          <a href="/stereogram-studio">what it does &rarr;</a>
+          <a href="https://github.com/HoboChocolate/stereogram-studio">read the code &rarr;</a>
+        </div>
+      </article>
 
-      <div id="about">
-        <h2>About</h2>
-        <p>
-          I'm a self-taught programmer working through the fundamentals properly
-          for the first time — Python, a bit of C, and whatever a project
-          demands once it's underway.
-        </p>
-        <p>
-          Most of what's here started as something my kids wanted to play with,
-          or a problem I got tired of solving by hand. I build these with
-          Claude &mdash; I decide what they should do, read what comes back,
-          and keep at it until it works the way I wanted.
-        </p>
-      </div>
+      <article class="fn-card">
+        <div class="fn-card__top">
+          <h3>BoomerJuke</h3>
+          <span class="fn-tag">python</span>
+        </div>
+        <p>A 1950s jukebox for the music already on your computer. Neon rail, chrome rim, and text big enough to read from the next room.</p>
+        <div class="fn-card__links">
+          <a href="/boomerjuke">what it does &rarr;</a>
+          <a href="https://github.com/HoboChocolate/boomer_juke">read the code &rarr;</a>
+        </div>
+      </article>
 
-      <div id="contact">
-        <h2>Get in touch</h2>
-        <p>Email the Hobo.</p>
-        <a class="contact-link" href="mailto:hello@hobochocolate.com">hello@hobochocolate.com</a>
-      </div>
+      <article class="fn-card">
+        <div class="fn-card__top">
+          <h3>GenRyk</h3>
+          <span class="fn-tag">python &middot; sandbox</span>
+        </div>
+        <p>Roll a seed and it grows coastlines, mountains, rivers and biomes that all agree with each other. Carve it into countries and it tells you what's in them. My son's idea.</p>
+        <div class="fn-card__links">
+          <a href="/genryk">what it does &rarr;</a>
+          <a href="https://github.com/HoboChocolate/genryk">read the code &rarr;</a>
+        </div>
+      </article>
 
-    </section>
+    </div>
+  </section>
 
-    <footer>
-      <span>&copy; 2026 hobochocolate</span>
-      <span>No frameworks, no trackers.</span>
-    </footer>
+  <!-- ============ ABOUT + CARTOONS ============ -->
+  <section class="fn-wrap fn-about" id="about">
+    <div class="fn-about__words">
+      <h2>About</h2>
+      <p>
+        Self-taught, from Commodore BASIC on a C64C to Harvard's CS50, which I'm
+        working through now. Most of what's here started as something my kids
+        wanted to play with, or a problem I got tired of solving by hand.
+      </p>
+      <p>
+        I build these with Claude &mdash; I decide what they should do, read what
+        comes back, find where it's wrong, and send it back with the reason. I'm
+        also a father of eight, which is a master class in scheduling, triage and
+        staying calm.
+      </p>
+    </div>
 
-  </div>
-</div>
+    <aside class="fn-cartoons">
+      <h2>Also here: cartoons</h2>
+      <a href="/vegan-escape">
+        <img src="/img/vegan-escape-poster.jpg" width="1280" height="720"
+             alt="Vegan Escape: a gaunt man sitting astride a dairy cow outside a Chicken Barrel drive-thru, a menu board beside them"
+             loading="lazy">
+      </a>
+      <p>
+        The Hobo animates. He never said well.
+        <a href="/vegan-escape">Vegan Escape</a> &mdash; 22 seconds, with sound,
+        no cows harmed.
+      </p>
+    </aside>
+  </section>
 
-<script src="/kernels.js" defer></script>
+</main>
+
+<footer class="fn-wrap fn-foot">
+  <a href="mailto:hello@hobochocolate.com">hello@hobochocolate.com</a>
+  <span>&copy; 2026 hobochocolate &middot; no frameworks, no trackers</span>
+</footer>
 
 </body>
 </html>
