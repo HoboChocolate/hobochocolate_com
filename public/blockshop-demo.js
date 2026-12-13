@@ -637,7 +637,187 @@
     say("Saved " + name + ".json — the desktop app opens this straight up.");
   });
 
+  var musicButton = root.querySelector("[data-music]");
+  var volumeSlider = root.querySelector("[data-volume]");
+  if (musicButton && volumeSlider) {
+    musicLevel = (parseInt(recall("volume", "55"), 10) || 55) / 100;
+    volumeSlider.value = Math.round(musicLevel * 100);
+    volumeSlider.addEventListener("input", function () {
+      setMusicLevel(parseInt(volumeSlider.value, 10) / 100);
+    });
+    musicButton.addEventListener("click", function () {
+      // The first click is also what lets the browser make sound at all.
+      if (musicOn) {
+        musicStop();
+      } else if (!musicStart()) {
+        return;
+      }
+      musicButton.classList.toggle("is-on", musicOn);
+      musicButton.textContent = musicOn ? "Stop the music" : "Play music";
+      say(musicOn ? "Music on — it makes up a new piece as it goes."
+                  : "Music off.");
+    });
+  }
+
   window.addEventListener("resize", resize);
+
+  /* ---------- the music ----------
+     The same idea as the desktop app's music.py, but played rather than
+     rendered: the browser gives us oscillators and gain envelopes, so notes
+     are scheduled a couple of seconds ahead instead of being written into a
+     buffer. Nothing is downloaded and nothing is licensed -- the page makes
+     it up as it goes.
+
+     A minor pentatonic over a slow Am-F-C-G drone. A pentatonic scale has no
+     semitone clashes, so notes picked at random cannot land wrong. */
+  var NOTES = [220.00, 261.63, 293.66, 329.63, 392.00,
+               440.00, 523.25, 587.33, 659.25, 784.00, 880.00];
+  var PADS = [[110.00, 164.81], [87.31, 130.81], [130.81, 196.00], [98.00, 146.83]];
+  var PARTIALS = [[1.000, 1.00], [2.003, 0.38], [3.010, 0.14], [4.98, 0.05]];
+  var CHORD_SECONDS = 16;
+
+  var audio = null, master = null, dry = null, wet = null;
+  var musicTimer = null, musicOn = false, musicLevel = 0.55;
+  var nextNote = 0, nextChord = 0, chordIndex = 0, walk = 4;
+
+  function remember(key, value) {
+    try { window.localStorage.setItem("blockshop." + key, value); } catch (e) { /* private mode */ }
+  }
+  function recall(key, fallback) {
+    try {
+      var found = window.localStorage.getItem("blockshop." + key);
+      return found === null ? fallback : found;
+    } catch (e) { return fallback; }
+  }
+
+  function makeTail(ctx) {
+    /* A reverb tail built from decaying noise -- two seconds of it is enough
+       to turn the bare tones into something that sounds like a room. */
+    var length = Math.floor(ctx.sampleRate * 2.2);
+    var buffer = ctx.createBuffer(2, length, ctx.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var data = buffer.getChannelData(ch);
+      for (var i = 0; i < length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.6) * 0.5;
+      }
+    }
+    var convolver = ctx.createConvolver();
+    convolver.buffer = buffer;
+    return convolver;
+  }
+
+  function voice(when, freq, dur, amp, levels) {
+    var env = audio.createGain();
+    env.gain.setValueAtTime(0.0001, when);
+    env.gain.linearRampToValueAtTime(amp, when + 0.025);
+    env.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    env.connect(dry);
+    env.connect(wet);
+    levels.forEach(function (part) {
+      var osc = audio.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = freq * part[0];
+      var gain = audio.createGain();
+      gain.gain.value = part[1];
+      osc.connect(gain);
+      gain.connect(env);
+      osc.start(when);
+      osc.stop(when + dur + 0.05);
+    });
+  }
+
+  function chord(when) {
+    var pair = PADS[chordIndex % PADS.length];
+    chordIndex++;
+    var hold = CHORD_SECONDS + 3;
+    var env = audio.createGain();
+    env.gain.setValueAtTime(0.0001, when);
+    env.gain.linearRampToValueAtTime(0.085, when + 3);      // breathe in
+    env.gain.setValueAtTime(0.085, when + CHORD_SECONDS);
+    env.gain.linearRampToValueAtTime(0.0001, when + hold);  // and out
+    env.connect(dry);
+    env.connect(wet);
+    [[pair[0], 1.0], [pair[1], 0.6], [pair[0] * 2, 0.3]].forEach(function (part) {
+      var osc = audio.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = part[0];
+      var gain = audio.createGain();
+      gain.gain.value = part[1];
+      osc.connect(gain);
+      gain.connect(env);
+      osc.start(when);
+      osc.stop(when + hold + 0.05);
+    });
+  }
+
+  function schedule() {
+    if (!audio) return;
+    var horizon = audio.currentTime + 2.0;          // schedule two seconds out
+    while (nextChord < horizon) {
+      chord(nextChord);
+      nextChord += CHORD_SECONDS;
+    }
+    while (nextNote < horizon) {
+      if (Math.random() < 0.18) {                   // a rest
+        nextNote += 2.0 + Math.random() * 2.5;
+        continue;
+      }
+      walk = Math.max(0, Math.min(NOTES.length - 1,
+                                  walk + [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)]));
+      var freq = NOTES[walk];
+      var dur = 2.4 + Math.random() * 2.6;
+      var amp = (0.18 + Math.random() * 0.24) * (freq > 600 ? 0.75 : 1);
+      voice(nextNote, freq, dur, amp, PARTIALS);
+      if (Math.random() < 0.22 && walk >= 3) {      // a quiet fifth below
+        voice(nextNote, NOTES[walk - 3], dur * 0.8, amp * 0.45, PARTIALS);
+      }
+      nextNote += 1.6 + Math.random() * 1.8;
+    }
+  }
+
+  function musicStart() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) { say("This browser cannot play the music."); return false; }
+    if (!audio) {
+      audio = new Ctx();
+      master = audio.createGain();
+      master.gain.value = musicLevel * 0.5;
+      master.connect(audio.destination);
+      dry = audio.createGain();
+      dry.gain.value = 0.75;
+      dry.connect(master);
+      wet = audio.createGain();
+      wet.gain.value = 0.45;
+      wet.connect(makeTail(audio)).connect(master);
+    }
+    if (audio.state === "suspended") audio.resume();
+    nextNote = audio.currentTime + 0.4;
+    nextChord = audio.currentTime + 0.1;
+    schedule();
+    musicTimer = window.setInterval(schedule, 500);
+    musicOn = true;
+    return true;
+  }
+
+  function musicStop() {
+    musicOn = false;
+    if (musicTimer) { window.clearInterval(musicTimer); musicTimer = null; }
+    if (audio) {
+      // Fade the master down before closing, so it does not end on a click.
+      master.gain.setTargetAtTime(0.0001, audio.currentTime, 0.25);
+      var dying = audio;
+      audio = null;
+      window.setTimeout(function () { dying.close(); }, 1400);
+    }
+  }
+
+  function setMusicLevel(level) {
+    musicLevel = Math.max(0, Math.min(1, level));
+    remember("volume", String(Math.round(musicLevel * 100)));
+    if (audio && musicOn) {
+      master.gain.setTargetAtTime(musicLevel * 0.5, audio.currentTime, 0.08);
+    }
+  }
 
   /* ---------- go ---------- */
   buildControls();

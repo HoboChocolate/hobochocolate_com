@@ -108,6 +108,22 @@ canvas[data-cube]:active{ cursor:grabbing; }
   color:var(--paper);
 }
 
+.demo__volume{
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  font-size:.82rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.demo__volume input[type="range"]{
+  width:9rem;
+  accent-color:var(--foil-deep);
+  cursor:pointer;
+}
+@media (max-width:620px){ .demo__volume input[type="range"]{ width:6rem; } }
+
 /* ---- colours ---- */
 .demo__palette{
   display:grid;
