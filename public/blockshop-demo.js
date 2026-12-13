@@ -61,6 +61,7 @@
   /* ---------- state ---------- */
   var faces, selected, primary, tool = "pencil", colour = "#c9a227";
   var yaw = 215, pitch = 20, spinning = true, dragging = false, painting = false;
+  var cubeDirty = true;
   var history = [], lastCell = null, blockName = "cocoa_block";
 
   function freshBlock() {
@@ -305,7 +306,40 @@
     return [rx, p[1] * cp - rz * sp, p[1] * sp + rz * cp];
   }
 
-  function drawCube(step) {
+  /* Greedy rectangles of one colour. A painted face is mostly flat patches,
+     and merging them before drawing is what lets the block keep every one of
+     its 16x16 pixels while being turned -- a solid face is one shape instead
+     of 256. Identical output: the squares have no outline, so a run of the
+     same colour and one big shape are indistinguishable. */
+  function mergeRects(face) {
+    var used = new Uint8Array(GRID * GRID), rects = [], row, col, k;
+    for (row = 0; row < GRID; row++) {
+      for (col = 0; col < GRID; col++) {
+        var at = row * GRID + col;
+        if (used[at]) continue;
+        var colour = face[at];
+        if (!colour) { used[at] = 1; continue; }
+        var width = 1;
+        while (col + width < GRID && !used[at + width]
+               && face[at + width] === colour) width++;
+        var height = 1;
+        grow: while (row + height < GRID) {
+          var below = (row + height) * GRID + col;
+          for (k = 0; k < width; k++) {
+            if (used[below + k] || face[below + k] !== colour) break grow;
+          }
+          height++;
+        }
+        for (var r = row; r < row + height; r++) {
+          for (var c = col; c < col + width; c++) used[r * GRID + c] = 1;
+        }
+        rects.push([col, row, width, height, colour]);
+      }
+    }
+    return rects;
+  }
+
+  function drawCube() {
     var ctx = cubeCanvas.getContext("2d");
     var size = cubeCanvas.width;
     ctx.clearRect(0, 0, size, size);
@@ -315,48 +349,40 @@
     var cp = Math.cos(pitchRad), sp = Math.sin(pitchRad);
     var scale = size * .36, mid = size / 2, lift = size * .47;
 
-    step = step || 1;
-    var cells = Math.ceil(GRID / step);
-
     FACES.forEach(function (key) {
       var geom = GEOM[key];
       if (rotate(geom[3], cy, sy, cp, sp)[2] <= 1e-6) return;   // facing away
-      var origin = geom[0], uVec = geom[1], vVec = geom[2];
       var face = faces[key], factor = SHADE[key];
 
-      var points = [];
-      for (var row = 0; row <= cells; row++) {
-        var v = Math.min(1, row * step / GRID);
-        for (var col = 0; col <= cells; col++) {
-          var u = Math.min(1, col * step / GRID);
-          var p = rotate([
-            origin[0] + uVec[0] * u + vVec[0] * v,
-            origin[1] + uVec[1] * u + vVec[1] * v,
-            origin[2] + uVec[2] * u + vVec[2] * v
-          ], cy, sy, cp, sp);
-          points.push([mid + p[0] * scale, lift - p[1] * scale]);
-        }
-      }
-      var pitchRow = cells + 1;
-      for (var r = 0; r < cells; r++) {
-        for (var c = 0; c < cells; c++) {
-          var value = face[(r * step) * GRID + c * step];
-          if (!value) continue;
-          var a = points[r * pitchRow + c], b = points[r * pitchRow + c + 1];
-          var d = points[(r + 1) * pitchRow + c + 1], e = points[(r + 1) * pitchRow + c];
-          ctx.fillStyle = shade(value, factor);
-          ctx.beginPath();
-          ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
-          ctx.lineTo(d[0], d[1]); ctx.lineTo(e[0], e[1]);
-          ctx.closePath();
-          ctx.fill();
-        }
-      }
+      // rotate() is a pure rotation, so it distributes over the sum
+      // origin + u*uf + v*vf: rotating the three basis vectors once each
+      // places every corner with two multiplies and two adds.
+      var ro = rotate(geom[0], cy, sy, cp, sp);
+      var ru = rotate(geom[1], cy, sy, cp, sp);
+      var rv = rotate(geom[2], cy, sy, cp, sp);
+      var ox = mid + ro[0] * scale, oy = lift - ro[1] * scale;
+      var ux = ru[0] * scale, uy = -ru[1] * scale;
+      var vx = rv[0] * scale, vy = -rv[1] * scale;
+
+      mergeRects(face).forEach(function (rect) {
+        var u0 = rect[0] / GRID, v0 = rect[1] / GRID;
+        var u1 = (rect[0] + rect[2]) / GRID, v1 = (rect[1] + rect[3]) / GRID;
+        ctx.fillStyle = shade(rect[4], factor);
+        ctx.beginPath();
+        ctx.moveTo(ox + u0 * ux + v0 * vx, oy + u0 * uy + v0 * vy);
+        ctx.lineTo(ox + u1 * ux + v0 * vx, oy + u1 * uy + v0 * vy);
+        ctx.lineTo(ox + u1 * ux + v1 * vx, oy + u1 * uy + v1 * vy);
+        ctx.lineTo(ox + u0 * ux + v1 * vx, oy + u0 * uy + v1 * vy);
+        ctx.closePath();
+        ctx.fill();
+      });
     });
+    cubeDirty = false;
   }
 
   function tick() {
-    if (spinning && !dragging) { yaw = (yaw + .35) % 360; drawCube(1); }
+    if (spinning && !dragging) { yaw = (yaw + .35) % 360; cubeDirty = true; }
+    if (cubeDirty) drawCube();
     requestAnimationFrame(tick);
   }
 
@@ -534,7 +560,7 @@
     cubeCanvas.style.width = cubeSize + "px";
     cubeCanvas.style.height = cubeSize + "px";
     drawPaint();
-    drawCube(1);
+    drawCube();
   }
 
   paintCanvas.addEventListener("pointerdown", function (event) {
@@ -571,36 +597,36 @@
     yaw = (yaw + (event.clientX - cubeCanvas._last[0]) * .7 + 360) % 360;
     pitch = Math.max(-89, Math.min(89, pitch + (event.clientY - cubeCanvas._last[1]) * .7));
     cubeCanvas._last = [event.clientX, event.clientY];
-    drawCube(2);
+    cubeDirty = true;
   });
   ["pointerup", "pointercancel"].forEach(function (name) {
     cubeCanvas.addEventListener(name, function () {
       if (!dragging) return;
       dragging = false;
-      drawCube(1);
+      drawCube();
     });
   });
 
   spinButton.addEventListener("click", function () {
     spinning = !spinning;
     spinButton.textContent = spinning ? "Stop spinning" : "Spin it";
-    if (!spinning) drawCube(1);
+    if (!spinning) drawCube();
   });
   root.querySelector("[data-undo]").addEventListener("click", function () {
     if (!history.length) { say("Nothing left to undo."); return; }
     faces = history.pop();
-    drawPaint(); drawCube(1);
+    drawPaint(); drawCube();
   });
   root.querySelector("[data-clear]").addEventListener("click", function () {
     pushHistory();
     selected.forEach(function (key) { faces[key] = new Array(NPIX).fill(null); });
-    drawPaint(); drawCube(1);
+    drawPaint(); drawCube();
     say("Emptied the sides you had linked.");
   });
   root.querySelector("[data-reset]").addEventListener("click", function () {
     pushHistory();
     faces = freshBlock();
-    drawPaint(); drawCube(1);
+    drawPaint(); drawCube();
     say("Back to the cocoa block.");
   });
   root.querySelector("[data-pack]").addEventListener("click", buildPack);

@@ -177,7 +177,7 @@
         <figure class="shot">
           <img src="/img/blockshop-cube.png" width="660" height="720" loading="lazy"
                alt="Close-up of the 3-D block: a cocoa-brown cube with gold flecks, the top face lighter than the sides">
-          <figcaption>Every one of the 768 visible pixels is drawn as its own little shape.</figcaption>
+          <figcaption>Every one of the 768 visible pixels is accounted for, with runs of one colour merged into a single shape.</figcaption>
         </figure>
         <figure class="shot">
           <img src="/img/blockshop-controller.png" width="700" height="600" loading="lazy"
@@ -189,10 +189,14 @@
       <h2>The block you can turn</h2>
       <p>
         The 3-D view isn't a photograph of the block — it is the block, drawn
-        one pixel at a time. Each face is 256 little four-sided shapes, up to
-        768 of them on screen at once, shaded the way Minecraft shades a block:
-        brightest on top, dimmer on the sides, darkest underneath. Drag it to
-        turn it, scroll to zoom, or set it spinning and leave it.
+        pixel by pixel: 256 cells a face, up to 768 on screen at once, shaded
+        the way Minecraft shades a block, brightest on top, dimmer on the
+        sides, darkest underneath. Runs of the same colour are merged into one
+        four-sided shape before anything is drawn, which is what lets it stay
+        at full detail while you are turning it rather than going blocky in
+        your hand. A solid face is a single shape; the picture is identical
+        either way, since the cells have no outline. Drag it to turn it,
+        scroll to zoom, or set it spinning and leave it.
       </p>
 
       <h2>A Pro Controller, because he asked</h2>
