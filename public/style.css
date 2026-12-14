@@ -940,6 +940,19 @@ footer{
 .fn-card__links a{ font-size:.8rem; font-weight:500; color:var(--foil-deep); text-decoration:none; }
 .fn-card__links a:hover{ text-decoration:underline; text-underline-offset:3px; }
 
+/* the newest case file takes a whole row: picture left, words right */
+.fn-card--feature{ grid-column:1 / -1; }
+.fn-card__body{ display:flex; flex-direction:column; gap:.75rem; min-width:0; }
+.fn-card__body > p{ margin:0; font-size:.94rem; line-height:1.6; color:var(--ink-soft); }
+.fn-card--feature .fn-shot img{ height:auto; aspect-ratio:16 / 10; }
+@media (min-width:52rem){
+  .fn-card--feature{
+    display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr);
+    gap:1.6rem; align-items:start;
+  }
+  .fn-card--feature h3{ font-size:1.45rem; }
+}
+
 /* ---- about + cartoons ---- */
 .fn-about{
   display:flex; flex-wrap:wrap; gap:2rem 3rem;
