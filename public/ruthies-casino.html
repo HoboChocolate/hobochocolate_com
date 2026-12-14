@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Ruthie's Casino — hobochocolate</title>
-<meta name="description" content="A bright, easy-to-read casino for my mom: video poker, video keno, bingo and old-school slots sharing one bank of credits, with a separate account for each player. Python and pygame, for Linux.">
+<meta name="description" content="A bright, easy-to-read casino for my mom: video poker, video keno, bingo and old-school slots sharing one bank of credits, with a separate account for each player. Python and pygame, with a playable version right on the page.">
 <link rel="canonical" href="https://hobochocolate.com/ruthies-casino">
 
 <meta property="og:type" content="article">
@@ -24,6 +24,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ruthies-casino-play.css">
+<script src="/ruthies-casino-play.js" defer></script>
 
 </head>
 
@@ -51,6 +53,7 @@
         all drawing on one bank of credits, with buttons the size of
         playing cards and numbers you can read from the couch. Nothing is
         bought and nothing is paid out; the credits are just for fun.
+        You can play it right on this page.
       </p>
       <div class="project-hero__links">
         <a class="source-link" href="https://github.com/HoboChocolate/RuthiesCasino">
@@ -66,6 +69,36 @@
 
 <div class="zone zone--paper">
   <div class="wrap">
+
+    <!-- ============ THE PLAYABLE BIT ============
+         The real game, compiled for the browser with pygbag.
+         Built by play-builds/ruthies-casino/build.sh into
+         /play/ruthies-casino/. Loads only when Play is pressed. -->
+    <section class="rc-play" id="play" data-rc-play>
+      <div class="rc-play__head">
+        <h2>Pull up a stool</h2>
+        <p>
+          This is the whole casino, the same game Mom plays, running right
+          here in the browser. Credits are play money, and this browser
+          remembers them for next time.
+        </p>
+      </div>
+      <div class="rc-play__stage" data-stage>
+        <button class="rc-play__start" type="button" data-start>
+          <img src="/img/ruthies-casino.jpg" width="1280" height="800" alt="">
+          <span class="rc-play__cta">&#9654;&nbsp; Play Ruthie's Casino</span>
+        </button>
+      </div>
+      <div class="rc-play__row">
+        <p class="rc-play__note">
+          The first visit downloads about 10&nbsp;MB and takes twenty seconds
+          or so; after that it opens quickly. Best on a computer or tablet.
+          <a href="/play/ruthies-casino/">Open it on its own page</a>.
+        </p>
+        <button class="rc-play__chip" type="button" data-full hidden>Full screen</button>
+      </div>
+      <noscript><p class="rc-play__note">The playable casino needs JavaScript.</p></noscript>
+    </section>
 
     <article class="prose">
 
@@ -152,6 +185,16 @@
         carpet and the regulars are all drawn in code. The game draws at 1600&times;1000 and scales smoothly to
         whatever window it's in, so it fits a 1366&times;768 laptop or fills a
         big monitor, and F11 or the Full Screen button takes the whole screen.
+      </p>
+      <p>
+        The version at the top of this page is the same code, not a copy.
+        <a href="https://pygame-web.github.io/">pygbag</a> packs the game with
+        a build of Python compiled to WebAssembly, and a small wrapper does
+        the few things a browser needs done differently: the main loop hands
+        control back to the page every frame, Doris and the sound effects
+        come pre-made because a browser can't draw them on a second thread or
+        run numpy, and the bank is copied into the browser's own storage so
+        credits survive closing the tab.
       </p>
       <p>
         Each game's rules live apart from its screen &mdash; dealing,
