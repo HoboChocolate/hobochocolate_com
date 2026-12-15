@@ -19,7 +19,9 @@ mkdir -p "$APP/build/web" "$APP/doris" "$WORK/ipv4"
 # The game itself, exactly as committed.
 git -C "$GAME" archive HEAD casino assets | tar -x -C "$APP"
 cp "$HERE/main.py" "$APP/main.py"
-cp ~/.ruthies_casino/cache/doris2_visor_270_* "$APP/doris/"
+# Her pictures' file names carry the game's ART_VERSION, so read it from the game.
+VER="$(sed -n 's/^ART_VERSION = \([0-9]*\).*/\1/p' "$GAME/casino/doris.py")"
+cp ~/.ruthies_casino/cache/doris${VER}_visor_270_* "$APP/doris/"
 python3 "$HERE/make_sfx.py" "$APP" "$APP/sfx"
 
 # Some networks hang on the CDN's IPv6 address; pygbag only needs IPv4.
