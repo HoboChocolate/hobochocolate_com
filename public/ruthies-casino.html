@@ -164,18 +164,21 @@
 
       <h2>Odds, and Lucky Mode</h2>
       <p>
-        The games play straight. Video poker uses the full-pay tables, the
-        most generous ones real casinos post, and the cards, balls and reels
-        are honestly random. A small tool in the repository plays a hundred
-        thousand rounds of a game and prints what it paid back, so the
-        tables can be checked rather than trusted.
+        Standard play is set like a friendly real casino: &ldquo;short pay&rdquo;
+        video poker tables (8/5 Jacks or Better, for one), and keno, slots and
+        bingo paying back about 90%. The cards, balls and reels are honestly
+        random. A small tool in the repository plays a hundred thousand rounds
+        of a game and prints what it paid back, and works out keno and the
+        slots exactly, so the tables can be checked rather than trusted.
       </p>
       <p>
         Then there's <strong>Lucky Mode</strong>, a button in the top bar.
-        With it on, a losing hand or spin now and then gets one more quiet look
-        &mdash; fresh cards, fresh balls, a fresh spin. It doesn't show, and it
-        doesn't need to: Mom won a lot at the real thing, and this one
-        shouldn't be the first casino to let her down.
+        It switches on the friendly house: the full-pay poker tables (9/6
+        Jacks or Better and friends), bigger keno and bingo pays, and slot
+        reels that hit more often, for about 100 to 104% back. A losing hand
+        or game now and then gets one more quiet look, too. The pay tables on
+        screen change with the switch. Mom won a lot at the real thing, and
+        this one shouldn't be the first casino to let her down.
       </p>
 
       <h2>How it's built</h2>
@@ -225,6 +228,36 @@ cd RuthiesCasino-main
         <code>./play.sh</code> starts it straight from the folder too.
         Credits are kept in <code>~/.ruthies_casino/</code>.
       </p>
+
+      <h2>What broke along the way</h2>
+      <p>
+        <strong>Keno paid you for missing everything.</strong> On a ten-spot
+        ticket, catching none of your ten numbers paid 2 credits back, or 1 in
+        Power Keno. Missing everything should never win. Now a ticket with zero
+        hits pays nothing, and the five-hit and six-hit pays went up so the
+        game pays back about the same overall. A test fails if a zero-hit pay
+        ever comes back.
+      </p>
+      <p>
+        <strong>The window didn't fit a small laptop.</strong> The game opened
+        at a fixed 1600&times;1000 and could only scale up or down in whole
+        steps, so it didn't fit well on a small screen. Now it sizes itself to
+        the monitor, keeps its shape and scales smoothly to whatever size you
+        drag it to.
+      </p>
+      <p>
+        <strong>Resizing the window could crash it.</strong> After a resize,
+        pygame threw away part of its window handling while it was still using
+        it. The game now holds on to that part for good.
+      </p>
+      <p>
+        <strong>Lucky Mode didn't feel lucky.</strong> Standard play already
+        used the most generous pay tables, so turning Lucky Mode on barely
+        changed anything. Now standard play pays like a friendly real casino,
+        about 90% back, and Lucky Mode brings back the generous tables, about
+        100 to 104%.
+      </p>
+      <p>Claude wrote the code and each of these fixes.</p>
 
       <h2>Why it looks like this</h2>
       <p>
