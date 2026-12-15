@@ -112,7 +112,7 @@ def _sounds_init(self, enabled=True):
 sound.Sounds.__init__ = _sounds_init
 
 from casino import app as app_mod  # noqa: E402
-from casino.app import App  # noqa: E402
+from casino.app import App, watermark  # noqa: E402
 
 # The page already stretches the canvas to fit, and SDL's own scaling on top of
 # that would scale every click a second time, so draw at the casino's real size.
@@ -216,9 +216,11 @@ async def main():
                 app.scene.handle(ev)
         app.scene.update(dt)
         app.status.update(dt)
+        app.sounds.lobby_ambience(app.scene_name == "lobby")
         app.toast.update(dt)
         app.scene.draw(app.screen)
         app.status.draw(app.screen)
+        app.screen.blit(*watermark())
         if app.modal:
             app.modal.draw(app.screen, app.mouse)
         app.toast.draw(app.screen)
