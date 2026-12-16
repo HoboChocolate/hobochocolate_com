@@ -113,8 +113,8 @@
 
   <!-- ============ CASE FILES ============
        A card gets a "Caught" note only when there is a real
-       defect to report. Four of these are still waiting for one;
-       they show no note rather than a placeholder. -->
+       defect to report. A new card shows no note until it has
+       one, rather than a placeholder. -->
   <section class="fn-wrap" id="files">
     <div class="fn-head">
       <h2>Case files</h2>
@@ -184,6 +184,7 @@
           <span class="fn-tag">python &middot; minecraft</span>
         </div>
         <p>Paint the six sides of a Minecraft block, turn it over in 3-D, then send it into the game. There's a playable one on the page.</p>
+        <p class="fn-caught"><strong>Caught:</strong> when you dragged the block to turn it, the 3-D view dropped to every third pixel, so the block in your hand looked coarser than the one you had painted. Now runs of one colour are merged into single shapes before drawing, which costs less than the shortcut did, and the block stays at full detail the whole time it turns.</p>
         <div class="fn-card__links">
           <a href="/jacks-block-shop">what it does &rarr;</a>
           <a href="https://github.com/HoboChocolate/jacksblockshop">read the code &rarr;</a>
@@ -199,6 +200,7 @@
           <span class="fn-tag">python</span>
         </div>
         <p>Two photographs taken a few inches apart become a stereo card, an anaglyph or a 3D gif. It also hides typed words inside a Magic-Eye picture.</p>
+        <p class="fn-caught"><strong>Caught:</strong> rolling the mouse wheel to scroll down a sidebar moved whatever slider or dropdown passed under the pointer, so scrolling could quietly change your picture. Now the controls ignore the wheel and hand it to the panel, so the wheel only ever scrolls, and dragging, clicking and the arrow keys work as before.</p>
         <div class="fn-card__links">
           <a href="/stereogram-studio">what it does &rarr;</a>
           <a href="https://github.com/HoboChocolate/stereogram-studio">read the code &rarr;</a>
@@ -214,6 +216,7 @@
           <span class="fn-tag">python</span>
         </div>
         <p>A 1950s jukebox for the music already on your computer. Neon rail, chrome rim, and text big enough to read from the next room.</p>
+        <p class="fn-caught"><strong>Caught:</strong> on a 1366&times;768 laptop the window opened 740 pixels tall, so the bottom row of buttons sat off the screen and the window wouldn't shrink to reach them. Now it measures the screen it's actually on, steps the text down only as far as it has to, and scrolls as a last resort, so those buttons can always be reached. Nothing changes at 1440&times;900 and up.</p>
         <div class="fn-card__links">
           <a href="/boomerjuke">what it does &rarr;</a>
           <a href="https://github.com/HoboChocolate/boomer_juke">read the code &rarr;</a>
@@ -229,6 +232,7 @@
           <span class="fn-tag">python &middot; sandbox</span>
         </div>
         <p>Roll a seed and it grows coastlines, mountains, rivers and biomes that all agree with each other. Carve it into countries and it tells you what's in them. My son's idea.</p>
+        <p class="fn-caught"><strong>Caught:</strong> zoomed in past about 96&times;, the coastline kept gaining detail but the beach behind it stayed a ruler-straight stripe of sand, because beach width was measured on the coarse map grid. Now the beach and marsh edges are broken up by the same noise that draws the coast, so they fray along with it, and zoom goes to 128&times;.</p>
         <div class="fn-card__links">
           <a href="/genryk">what it does &rarr;</a>
           <a href="https://github.com/HoboChocolate/genryk">read the code &rarr;</a>
