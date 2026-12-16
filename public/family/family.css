@@ -130,6 +130,44 @@ a:hover, a:focus-visible{
 }
 .entry:hover .note, .entry:focus-visible .note{ color:var(--c64-screen); opacity:1; }
 
+/* Entries with a screenshot sit like icons in a disk catalogue: tile on
+   the left, the LOAD line and its note stacked beside it. Only the
+   tiled ones become a grid, so the plain NEWS entry keeps its own
+   indent instead of lining up against an empty column. */
+.entry--tiled{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  grid-template-areas:"tile cmd"
+                      "tile note";
+  column-gap:1em;
+  align-items:start;
+  padding:.45em .4em;
+  margin-bottom:.55em;
+}
+.entry--tiled .tile{
+  grid-area:tile;
+  align-self:center;
+  width:128px;
+  height:96px;
+  border:3px solid var(--c64-border);
+  background:var(--c64-screen);
+  /* shown at its own size, so the 16-colour blocks stay square */
+  image-rendering:pixelated;
+}
+.entry--tiled .cmd { grid-area:cmd; }
+.entry--tiled .note{ grid-area:note; padding-left:0; margin-top:.15em; }
+
+@media (max-width:640px){
+  .entry--tiled{ column-gap:.7em; }
+  .entry--tiled .tile{
+    width:84px;
+    height:63px;
+    /* scaled down now, so let the browser smooth it rather than
+       alias the pixels into a mess */
+    image-rendering:auto;
+  }
+}
+
 /* ---------- news ---------- */
 
 .post{ margin:0 0 2.6em; }
