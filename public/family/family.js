@@ -86,6 +86,20 @@
       html += '</div>';
     }
 
+    /* Optional links. The body is plain escaped text, so a bare URL in it
+       would render as dead characters nobody can click. A post that points
+       somewhere - a newsletter, a video - puts it here instead. */
+    var links = Array.isArray(post.links) ? post.links : [];
+    if (links.length) {
+      html += '<div class="post-links">';
+      links.forEach(function (ln) {
+        if (!ln || !ln.href) return;
+        html += '<a class="post-link" href="' + esc(ln.href) + '">' +
+                esc(ln.label || ln.href) + '</a>';
+      });
+      html += '</div>';
+    }
+
     var photos = Array.isArray(post.photos) ? post.photos : [];
     if (photos.length) {
       html += '<div class="shots">';

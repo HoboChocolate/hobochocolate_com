@@ -206,6 +206,15 @@ a:hover, a:focus-visible{
   opacity:.85;
 }
 
+/* Links on a post, styled like the LOAD lines on the main menu so a
+   newsletter reads as another thing you can load off the disk. */
+.post-links{ margin:.9em 0 .2em; }
+.post-link{
+  display:block;
+  padding:.18em .4em;
+  margin:0 0 .15em -.4em;
+}
+
 .loading, .empty{ color:var(--c64-border); }
 
 /* ---------- foot ---------- */
