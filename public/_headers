@@ -14,3 +14,13 @@
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'
+
+# The family section. Cloudflare Access is what actually keeps
+# people out; this only stops a crawler that somehow gets a look
+# from putting it in a search index. Both patterns are needed:
+# /family/* does not match /family itself.
+/family
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/family/*
+  X-Robots-Tag: noindex, nofollow, noarchive

@@ -1,0 +1,10 @@
+{
+  "posts": [
+    {
+      "date": "2026-12-16",
+      "title": "THE FAMILY PAGE IS UP",
+      "body": "This is a sample post so the page has something in it. Delete it once there is real news.\n\nEverything on this page comes out of news.json. Adding a post means adding a block to that file and pushing. There are notes on how in FAMILY-NOTES.md at the top of the repo.",
+      "photos": []
+    }
+  ]
+}

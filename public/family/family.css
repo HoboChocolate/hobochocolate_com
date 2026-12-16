@@ -1,0 +1,185 @@
+/* ==========================================================
+   hobochocolate.com/family
+
+   Deliberately not /style.css. The rest of the site shares one
+   stylesheet because every page there is the same design; this
+   corner is a different machine entirely, and loading a C64 out
+   of the main sheet would weigh down every page that isn't this
+   one. Nothing here leaks out and nothing out there leaks in.
+
+   Colours are the real C64 palette (Pepto's measurements):
+   screen is blue 6, border and chrome are light blue 14. Body
+   text is lifted a few steps brighter than the authentic 14 so
+   it can actually be read on a modern screen.
+   ========================================================== */
+
+:root{
+  --c64-screen:  #352879;   /* blue 6 - the screen */
+  --c64-border:  #6C5EB5;   /* light blue 14 - border and chrome */
+  --c64-text:    #B4A8F0;   /* light blue, brightened for legibility */
+  --c64-green:   #9AD284;   /* light green 13 - links */
+  --c64-yellow:  #B8C76F;   /* yellow 7 - highlights */
+  --c64-white:   #FFFFFF;
+  --screen-pad:  clamp(1.1rem, 4vw, 3rem);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ background:var(--c64-border); }
+
+body{
+  margin:0;
+  padding:clamp(.5rem, 3vw, 2.5rem);
+  background:var(--c64-border);
+  color:var(--c64-text);
+  font-family:"VT323", ui-monospace, "Courier New", monospace;
+  font-size:clamp(1.15rem, .95rem + .7vw, 1.5rem);
+  line-height:1.45;
+  text-transform:uppercase;
+  -webkit-font-smoothing:none;
+}
+
+/* the screen inside the border */
+.screen{
+  position:relative;
+  max-width:62rem;
+  margin:0 auto;
+  padding:var(--screen-pad);
+  background:var(--c64-screen);
+  min-height:calc(100vh - 2 * clamp(.5rem, 3vw, 2.5rem));
+  overflow:hidden;
+}
+
+/* scanlines. static, no flicker, purely a texture */
+.screen::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.14;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,.6) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+a{ color:var(--c64-green); text-decoration:none; }
+a:hover, a:focus-visible{
+  background:var(--c64-green);
+  color:var(--c64-screen);
+  outline:none;
+}
+
+/* ---------- boot banner ---------- */
+
+.boot{ margin:0 0 1.6em; }
+.boot p{ margin:0; white-space:pre-wrap; }
+.boot .banner{ color:var(--c64-text); }
+.boot .dim{ opacity:.75; }
+
+/* JS hides these and brings them back a line at a time. Without
+   JS the class is never added and everything is simply visible. */
+.typing .boot p{ visibility:hidden; }
+.typing .boot p.shown{ visibility:visible; }
+
+.cursor{
+  display:inline-block;
+  width:.62em;
+  height:1.05em;
+  margin-left:.05em;
+  background:var(--c64-text);
+  vertical-align:text-bottom;
+  animation:blink 1s steps(1) infinite;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+
+/* ---------- directory ---------- */
+
+.group{ margin:0 0 2.2em; }
+
+.group h2{
+  margin:0 0 .35em;
+  font-size:1em;
+  font-weight:400;
+  color:var(--c64-yellow);
+  letter-spacing:.06em;
+}
+
+.rule{
+  color:var(--c64-border);
+  margin:0 0 .7em;
+  overflow:hidden;
+  white-space:nowrap;
+  user-select:none;
+}
+
+.entry{
+  display:block;
+  padding:.18em .4em;
+  margin:0 0 .15em -.4em;
+}
+.entry .cmd{ display:block; }
+.entry .note{
+  display:block;
+  color:var(--c64-text);
+  text-transform:none;
+  font-size:.86em;
+  opacity:.85;
+  padding-left:1.5em;
+}
+.entry:hover .note, .entry:focus-visible .note{ color:var(--c64-screen); opacity:1; }
+
+/* ---------- news ---------- */
+
+.post{ margin:0 0 2.6em; }
+.post h2{
+  margin:0;
+  font-size:1em;
+  font-weight:400;
+  color:var(--c64-yellow);
+}
+.post .stamp{ color:var(--c64-border); margin:0 0 .5em; }
+.post .body{ text-transform:none; }
+.post .body p{ margin:0 0 .7em; }
+
+.shots{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap:.9rem;
+  margin:.9em 0 0;
+  padding:0;
+  list-style:none;
+}
+.shots figure{ margin:0; }
+.shots img{
+  display:block;
+  width:100%;
+  height:auto;
+  border:3px solid var(--c64-border);
+  background:var(--c64-screen);
+  image-rendering:auto;
+}
+.shots figcaption{
+  margin-top:.25em;
+  text-transform:none;
+  font-size:.85em;
+  color:var(--c64-text);
+  opacity:.85;
+}
+
+.loading, .empty{ color:var(--c64-border); }
+
+/* ---------- foot ---------- */
+
+.foot{
+  margin-top:2.5em;
+  padding-top:1.2em;
+  border-top:3px solid var(--c64-border);
+}
+.foot p{ margin:0 0 .3em; }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; }
+  .cursor{ opacity:1; }
+}

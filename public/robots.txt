@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /family
 
 Sitemap: https://hobochocolate.com/sitemap.xml
