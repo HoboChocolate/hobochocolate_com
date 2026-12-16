@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Weather Or Not — hobochocolate</title>
+<meta name="description" content="An alarm clock that wakes you earlier only if it snowed or iced over overnight. One set of rules written three times — Python, Kotlin and JavaScript — and a conformance suite that holds all three to the same answers. Playable in the browser.">
+<link rel="canonical" href="https://hobochocolate.com/weatherornot">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobochocolate.com/weatherornot">
+<meta property="og:title" content="Weather Or Not">
+<meta property="og:description" content="An alarm clock that only wakes you early when the forecast says you'll be scraping the car. Try it in the browser.">
+<meta property="og:image" content="https://hobochocolate.com/img/weatherornot-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1A12'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23C9A227'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23C9A227'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/weatherornot-play.css">
+
+</head>
+
+<body>
+
+<div class="zone zone--dark">
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="topbar__mark" href="/">hobochocolate</a>
+      <nav class="topbar__links">
+        <a href="/#projects">Projects</a>
+        <a href="/#animations">Animations</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <a class="project-hero__back" href="/#projects">&larr; All projects</a>
+      <h1>Weather Or Not</h1>
+      <p class="project-hero__blurb">
+        An alarm clock that wakes you earlier &mdash; but only on the mornings
+        you will be out there scraping the windshield. It reads the overnight
+        forecast while you sleep, and if nothing fell, it leaves you alone.
+      </p>
+      <div class="project-hero__links">
+        <a class="source-link" href="https://github.com/HoboChocolate/weatherornot">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.4 4.6 12l4.6 4.6-1.4 1.4L1.8 12 7.8 6zm5.6 0L19.4 12l-4.6 4.6 1.4 1.4L22.2 12 16.2 6z"/></svg>
+          Source on GitHub
+        </a>
+        <span class="project-hero__tags">Python &nbsp;&middot;&nbsp; Kotlin &nbsp;&middot;&nbsp; JavaScript &nbsp;&middot;&nbsp; MIT</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="zone zone--paper">
+  <div class="wrap">
+
+    <article class="prose">
+
+      <p>
+        The idea is my brother Ryan's. You set the alarm for 6:30 because 6:30
+        is when you need to get up. Then it snows, and 6:30 is suddenly twenty
+        minutes too late &mdash; there's a car to clear, a driveway to get down,
+        and kids to put in another layer. So you set it for 6:10 all winter and
+        lose twenty minutes of sleep every morning it didn't snow, which up here
+        is most of them.
+      </p>
+      <p>
+        Weather Or Not sets one alarm and lets the sky decide. You tell it the
+        latest you can get up and how much earlier a snowy morning is worth.
+        Overnight it reads the hourly forecast for your town, and in the morning
+        it either rings early and tells you why, or it doesn't and you sleep.
+      </p>
+
+      <section class="won-play" id="play">
+        <div class="won-play__head">
+          <h2>Try it</h2>
+          <p>
+            This is the real thing, not a video: the live forecast, the same snow
+            rules as the desktop app, your settings kept in your own browser.
+            Open Settings and type in your town.
+          </p>
+        </div>
+        <div class="won-play__stage">
+          <iframe class="won-play__frame" id="wonFrame"
+                  src="/play/weatherornot/" loading="lazy"
+                  title="Weather Or Not, running"></iframe>
+        </div>
+        <div class="won-play__row">
+          <p class="won-play__note">
+            A browser tab is not a dependable alarm clock &mdash; it can only
+            ring while this page is open, and browsers throttle tabs in the
+            background. It's here so you can see what it does and poke at it.
+            The desktop build is the one to actually sleep on.
+            <a href="/play/weatherornot/">Open it on its own page</a>.
+          </p>
+          <button class="won-play__chip" type="button" id="wonFull">Full screen</button>
+        </div>
+        <noscript>
+          <p class="won-play__note">The full-screen button needs JavaScript. The
+          app itself does too &mdash; it has no server to fall back on.</p>
+        </noscript>
+      </section>
+
+      <div class="shots">
+        <figure class="shot">
+          <img src="/img/weatherornot-snow.png" width="720" height="1480" loading="lazy"
+               alt="The alarm screen at ten past three in the morning: the next alarm reads 6:00 AM, and below it, snow day — Work rings 30 min early">
+          <figcaption>Three in the morning, decision already made.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/weatherornot-ringing.png" width="720" height="1480" loading="lazy"
+               alt="The alarm going off, headed Snow day, showing 6:02 AM and a note reading up 30 minutes early, 2.5 cm of new snow forecast overnight">
+          <figcaption>It tells you what it saw.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/weatherornot-editor.png" width="720" height="1480" loading="lazy"
+               alt="Editing an alarm: a time picker reading 6:30 AM, day-of-week circles with Monday to Friday selected, and preset chips for weekdays, weekend, every day and once">
+          <figcaption>One alarm, set once.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/weatherornot-settings.png" width="720" height="1480" loading="lazy"
+               alt="The settings screen in its light theme, with theme, 24-hour clock, units and location controls">
+          <figcaption>Light theme, and the town it watches.</figcaption>
+        </figure>
+      </div>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>Wakes you up to two hours early, your choice, but only on a snow morning</li>
+        <li>Tells you <em>why</em> it woke you: how much fell, or that it iced over</li>
+        <li>Scales the head start &mdash; a dusting buys you the base offset, a
+            heavy night buys twenty minutes more</li>
+        <li>Alarms per weekday, plus one-off dates on a calendar</li>
+        <li>Snooze set per alarm: 1, 5, 10 or 30 minutes</li>
+        <li>Five alarm tones, with an optional fade that starts almost silent
+            and climbs over 15, 30 or 60 seconds</li>
+        <li>The usual clock-app furniture: timer, stopwatch with laps, world clock</li>
+        <li>Light and dark themes, inches or centimetres, 12- or 24-hour</li>
+        <li>Current weather drawn under the alarm, with the real moon phase in the corner</li>
+        <li>No account, no API key, no tracking, nothing to sign up for</li>
+      </ul>
+
+      <h2>What counts as a snow morning</h2>
+      <p>
+        Five things will get you up early, and any one of them is enough. They
+        live in a file called <code>RULES.md</code>, and every build reads that
+        same file as its spec.
+      </p>
+      <ul>
+        <li><strong>New snow</strong> over your threshold &mdash; half an inch
+            out of the box, adjustable from a tenth of an inch to four inches</li>
+        <li><strong>Freezing rain or freezing drizzle</strong>, on its own, in any
+            amount. Ice takes longer to deal with than snow and there is no such
+            thing as a light glaze on a windshield</li>
+        <li><strong>Snow-coded hours</strong> carrying at least half the threshold,
+            for the nights the forecast hedges on amounts but is clear about what
+            kind of weather it is</li>
+        <li><strong>Glaze conditions</strong>: measurable precipitation at or below
+            half a degree Celsius, even when nothing is labelled as freezing</li>
+        <li><strong>Snowpack that got deeper</strong> overnight, which catches the
+            quiet accumulation an hourly snowfall column sometimes misses</li>
+      </ul>
+      <p>
+        Forecast data comes from <a href="https://open-meteo.com">Open-Meteo</a>,
+        which is free, needs no key, and doesn't want to know who you are. The
+        desktop build can cross-check against the US National Weather Service,
+        also key-free.
+      </p>
+
+      <h2>One set of rules, written three times</h2>
+      <p>
+        The app exists three times over: Python on the laptop, Kotlin for the
+        Android build, JavaScript for the version on this page. Three languages
+        deciding whether to wake you up is three chances to disagree, and the
+        disagreement would show up at six in the morning in February, which is
+        the worst possible place to find a bug.
+      </p>
+      <table class="won-grid">
+        <tr>
+          <th>Build</th><th>Language</th><th>Status</th>
+        </tr>
+        <tr>
+          <td>Desktop</td><td>Python and tkinter</td>
+          <td>Finished. Runs as a background service and can wake a sleeping
+              laptop to check.</td>
+        </tr>
+        <tr>
+          <td>Android</td><td>Kotlin</td>
+          <td>The rules are ported and passing. The screens aren't built yet.</td>
+        </tr>
+        <tr>
+          <td>Browser</td><td>JavaScript</td>
+          <td>Finished, and it's the thing above. Can't be trusted to ring.</td>
+        </tr>
+      </table>
+      <p>
+        The Python is the reference. Everything else has to agree with it, and
+        agreement isn't a matter of opinion: a generator walks 120 cases through
+        the Python &mdash; moon phases, snow nights, alarm schedules, timers
+        &mdash; records what it answered, and writes those answers out as a
+        Kotlin source file and a JSON file. The Kotlin suite runs 551 checks
+        against its copy. The JavaScript suite runs 543 against its own. Both run
+        on every push, alongside the Python's own 213 tests on three versions of
+        Python.
+      </p>
+      <p>
+        The generated Kotlin deliberately carries no timestamp in its header.
+        An early version stamped the time it was written, which meant the file
+        changed every midnight and the check that catches stale test data would
+        have cried wolf once a day until somebody stopped believing it.
+      </p>
+
+      <h2>Caught</h2>
+      <p>
+        Three worth writing down, out of a longer list.
+      </p>
+      <p>
+        <strong>The alarm that couldn't see tonight.</strong> The app asked the
+        forecast service for eighteen hours behind and eighteen ahead. That's
+        comfortable at four in the morning. Check at nine, though, and tomorrow's
+        6:30 alarm sits past the end of the data, so the overnight window came
+        back empty and the app reported that there were no overnight hours in the
+        forecast at all. It now works out the span from the window it actually
+        needs, clamped to a sane range, so it reaches the night whatever time of
+        day you ask.
+      </p>
+      <p>
+        <strong>The test that was wrong and the app that was right.</strong> The
+        same failure appeared on the build server and I fixed half of it. The
+        other half was the test: it ran on a Friday, and a Monday-to-Friday alarm
+        checked on a Friday morning is next due on <em>Monday</em>, about 68 hours
+        out &mdash; further ahead than any hourly forecast reaches. The app was
+        behaving correctly; the test had assumed a weekday that stays a weekday.
+        It's now a daily alarm, with a second test that checks the far-out case
+        says so plainly. Two commits, the wrong diagnosis still in the history.
+      </p>
+      <p>
+        <strong>The invisible overlay that ate every tap.</strong> In the browser
+        build, the alarm editor and the ringing screen are laid out with
+        <code>display:flex</code> and hidden with the <code>hidden</code>
+        attribute. Those two rules carry identical specificity, and the page's own
+        stylesheet beats the browser's &mdash; so <code>hidden</code> did nothing,
+        and a full-screen panel sat invisibly over the whole app swallowing every
+        tap. Nothing looked wrong in a screenshot. It turned up the first time
+        something tried to click a button.
+      </p>
+
+      <h2>Running the desktop version</h2>
+      <p>Python 3 with tkinter. No third-party packages.</p>
+      <pre><code>python3 weatherornot.py</code></pre>
+      <p>There are a few ways to run it without the window:</p>
+      <pre><code>python3 weatherornot.py --check-now   # what would it decide right now
+python3 weatherornot.py --alarms     # list the alarms and when they next ring
+python3 weatherornot.py --selftest   # run the 213 tests
+python3 weatherornot.py --daemon     # no window; for the service</code></pre>
+      <p>
+        On Debian, Ubuntu or Linux Mint, <code>sudo apt install python3-tk</code>
+        fixes a missing tkinter. There's a systemd user service in
+        <code>service/</code> that keeps it checking in the background, and notes
+        on using <code>rtcwake</code> so a sleeping laptop gets up, looks at the
+        sky, and goes back to sleep. Developed and tested on Linux Mint.
+      </p>
+
+      <h2>About the phone builds</h2>
+      <p>
+        Android can ship on its own: an app is allowed to schedule an exact alarm
+        that survives a reboot and a doze. iOS was the harder half of the problem
+        for years &mdash; an alarm could be silenced by a Focus mode or simply not
+        survive a restart &mdash; until iOS 26 added AlarmKit and gave third-party
+        apps the same system-level alarm Apple's own Clock uses. The plan for iOS
+        is AlarmKit plus a small push server, so the decision can be made even if
+        the phone never opens the app overnight.
+      </p>
+
+      <aside class="disclaimer">
+        <p>
+          <strong>Don't trust the browser version to wake you up.</strong> It
+          rings only while the page is open and the device is awake, and browsers
+          are entitled to slow a background tab down to almost nothing. Use the
+          desktop build for a morning that matters.
+        </p>
+        <p>
+          Forecasts are forecasts. This app does what the forecast said at the
+          time it looked; it cannot tell you what is actually on your driveway.
+          On a morning where it really matters, look out the window.
+        </p>
+      </aside>
+
+      <p>
+        The idea is Ryan's. I decided what the rules should be and read what came
+        back. Claude wrote the code, the three ports and the conformance suite
+        that keeps them honest.
+      </p>
+
+    </article>
+
+    <div class="project-foot">
+      <a href="/ruthies-casino">&larr; Ruthie's Casino</a>
+      <a href="/#projects">All projects &rarr;</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 hobochocolate</span>
+      <span>No frameworks, no trackers.</span>
+    </footer>
+
+  </div>
+</div>
+
+<script src="/kernels.js" defer></script>
+<script>
+  // Full screen for the embedded app. Nothing else on the page needs script.
+  (function () {
+    var frame = document.getElementById('wonFrame');
+    var button = document.getElementById('wonFull');
+    if (!frame || !button) return;
+    if (!frame.requestFullscreen) { button.hidden = true; return; }
+    button.addEventListener('click', function () {
+      frame.requestFullscreen().catch(function () { button.hidden = true; });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* The live Weather Or Not, shown inside its own project page.
+   Only the frame around the app lives here; the app brings its own CSS. */
+
+.won-play{
+  margin:2rem 0 2.5rem;
+  padding:1.25rem;
+  border:1px solid var(--paper-edge);
+  border-radius:var(--radius);
+  background:var(--paper-warm);
+  box-shadow:0 1rem 2.5rem rgba(90,58,38,.10);
+}
+
+.won-play__head h2{ margin-top:0; }
+.won-play__head p{ margin-bottom:1.1rem; }
+
+.won-play__stage{
+  display:flex;
+  justify-content:center;
+  background:#0c1115;
+  border-radius:calc(var(--radius) - 7px);
+  padding:1.1rem .75rem;
+}
+
+.won-play__frame{
+  width:390px;
+  max-width:100%;
+  height:760px;
+  max-height:78vh;
+  border:0;
+  border-radius:20px;
+  background:#0c1115;
+  box-shadow:0 1rem 2rem rgba(0,0,0,.35);
+}
+
+.won-play__row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  margin-top:.9rem;
+}
+
+.won-play__note{
+  margin:0;
+  flex:1 1 18rem;
+  font-size:.8125rem;
+  line-height:1.6;
+  color:var(--ink-soft);
+}
+
+.won-play__chip{
+  border:1px solid var(--paper-edge);
+  border-radius:999px;
+  background:var(--paper);
+  color:var(--ink);
+  font:inherit;
+  font-size:.8125rem;
+  padding:.4rem .9rem;
+  cursor:pointer;
+}
+.won-play__chip:hover{ border-color:var(--clay); color:var(--clay); }
+
+/* A short table for the three builds, which is clearer than a paragraph. */
+.won-grid{
+  width:100%;
+  border-collapse:collapse;
+  margin:1.25rem 0 1.75rem;
+  font-size:.9375rem;
+}
+.won-grid th, .won-grid td{
+  text-align:left;
+  padding:.6rem .7rem;
+  border-bottom:1px solid var(--paper-edge);
+  vertical-align:top;
+}
+.won-grid th{ font-weight:600; color:var(--ink); }
+.won-grid td:first-child{ white-space:nowrap; font-weight:500; }
+
+@media (max-width: 34rem){
+  .won-play{ padding:.85rem; }
+  .won-play__stage{ padding:.6rem .35rem; }
+  .won-play__frame{ height:72vh; }
+}
