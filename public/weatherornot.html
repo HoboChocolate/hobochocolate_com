@@ -198,7 +198,8 @@
         </tr>
         <tr>
           <td>Android</td><td>Kotlin</td>
-          <td>The rules are ported and passing. The screens aren't built yet.</td>
+          <td>Built. Every screen, the exact alarms, the ringing. Compiles
+              on every push; not yet woken anybody up.</td>
         </tr>
         <tr>
           <td>Browser</td><td>JavaScript</td>
@@ -275,8 +276,25 @@ python3 weatherornot.py --daemon     # no window; for the service</code></pre>
 
       <h2>About the phone builds</h2>
       <p>
-        Android can ship on its own: an app is allowed to schedule an exact alarm
-        that survives a reboot and a doze. iOS was the harder half of the problem
+        The Android app is written: the same five screens, the same palette
+        down to the hex codes, exact alarms through <code>setAlarmClock</code>
+        so they survive doze and battery saver, a ringing screen that comes up
+        over the lock screen, and a receiver that re-plans everything after a
+        reboot.
+      </p>
+      <p>
+        The interesting half is what is <em>not</em> in the Android module. The
+        forecast is checked at twenty to four and the alarm rings at six, and
+        the phone&rsquo;s process in between is gone &mdash; so the decision,
+        the settings and the schedule all have to be written down and read
+        back. That code went into the shared core instead, where the
+        conformance suite exercises it on every push without an emulator: the
+        settings file round-tripped, half-written files, clamped values,
+        duplicate ids, and the dozen edge cases in working out which moment to
+        set an exact alarm for.
+      </p>
+      <p>
+        iOS was the harder half of the problem
         for years &mdash; an alarm could be silenced by a Focus mode or simply not
         survive a restart &mdash; until iOS 26 added AlarmKit and gave third-party
         apps the same system-level alarm Apple's own Clock uses. The plan for iOS
