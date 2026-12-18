@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AClock — hobochocolate</title>
+<meta name="description" content="A 24-hour analog clock widget for the Linux Mint desktop. The hour hand goes round once a day, the top of the dial is shaded for night, and the moon phase is drawn on the face. Python, GTK 3 and cairo.">
+<link rel="canonical" href="https://hobochocolate.com/aclock">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobochocolate.com/aclock">
+<meta property="og:title" content="AClock">
+<meta property="og:description" content="A 24-hour desktop clock. One trip round the dial is one whole day, with the night shaded in and the moon phase on the face.">
+<meta property="og:image" content="https://hobochocolate.com/img/aclock-card.png">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="300">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1A12'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23C9A227'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23C9A227'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,700;9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="zone zone--dark">
+  <div class="wrap">
+
+    <header class="topbar">
+      <a class="topbar__mark" href="/">hobochocolate</a>
+      <nav class="topbar__links">
+        <a href="/#projects">Projects</a>
+        <a href="/#animations">Animations</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <a class="project-hero__back" href="/#projects">&larr; All projects</a>
+      <h1>AClock</h1>
+      <p class="project-hero__blurb">
+        A clock that sits on the desktop and goes round once a day instead of
+        twice. Midnight at the top, noon at the bottom, the night shaded in
+        across the top of the dial, and tonight's moon drawn on the face. It
+        lives under your windows and gets out of the way.
+      </p>
+      <div class="project-hero__links">
+        <a class="source-link" href="https://github.com/HoboChocolate/AClock">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 7.4 4.6 12l4.6 4.6-1.4 1.4L1.8 12 7.8 6zm5.6 0L19.4 12l-4.6 4.6 1.4 1.4L22.2 12 16.2 6z"/></svg>
+          Source on GitHub
+        </a>
+        <span class="project-hero__tags">Python &nbsp;&middot;&nbsp; GTK 3 &nbsp;&middot;&nbsp; cairo</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="zone zone--paper">
+  <div class="wrap">
+
+    <article class="prose">
+
+      <div class="shots shots--life">
+        <figure class="shot">
+          <img src="/img/aclock-dark.png" width="300" height="300" loading="lazy"
+               alt="AClock in dark mode: a round charcoal dial numbered 0 to 22, the top half shaded darker for night, a half moon and a small digital readout of 18:18:56 on the face">
+          <figcaption>Dark, at its real size on the desktop.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/aclock-light.png" width="300" height="300" loading="lazy"
+               alt="The same clock in light mode: a pale cream dial with black hands, the same numbers, moon and digital readout">
+          <figcaption>Light. The sun and moon icons only appear under the pointer.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Why twenty-four hours</h2>
+      <p>
+        An ordinary clock face throws away the half of the day you're not in.
+        Four o'clock is either breakfast or dinner and the dial won't say
+        which. Put all twenty-four hours on it and the hand's position means
+        one thing only: straight up is midnight, straight down is noon, and
+        where the hand sits is literally how far through the day you are.
+      </p>
+      <p>
+        That buys something a 12-hour face can't do. The shaded band across the
+        top is night &mdash; 18:00 round through midnight to 06:00 &mdash; so
+        the hour hand is either in the dark part or it isn't, and you can see
+        how much daylight is left without reading a single number. It's the
+        same reason a fuel gauge is a dial and not a figure.
+      </p>
+      <p>
+        The cost is precision. The hand covers half the ground per hour that a
+        normal one does, so "about twenty past" is harder to read off the dial.
+        That's why there's a small digital clock and the date inside the face:
+        the dial is for the shape of the day, the digits are for when you
+        actually need the time. Minute and second hands are there too, running
+        at normal speed, for anyone who wants them.
+      </p>
+
+      <h2>The moon</h2>
+      <p>
+        The little moon above the middle is tonight's, and nothing is fetched
+        to work it out. One cycle of the moon is 29.530589 days, and a new moon
+        is known to have happened on 6 January 2000 at 18:14 UTC. Count the
+        days since then, take the remainder, and that fraction is where in the
+        cycle we are &mdash; 0 is new, 0.5 is full.
+      </p>
+      <p>
+        Drawing it from that fraction is the fiddly part. The lit shape isn't a
+        circle with a bite out of it. One side of it is the moon's own edge,
+        and the other is the terminator, which is an ellipse: it's at its
+        widest when the moon is full, flattens to a dead straight line at the
+        quarters, and then bows back the other way. Its half-width is just the
+        cosine of the phase, so the shape is traced from the two curves
+        together, and which side the lit part sits on flips as the moon goes
+        from waxing to waning. Right-click the clock and the menu names the
+        phase in words with how much of it is lit &mdash; "Waxing gibbous
+        (73% lit)".
+      </p>
+      <p>
+        It's good to a couple of hours, which is plenty for a thing on your
+        desktop, and wrong by the same couple of hours in 2050 as it is today
+        because the cycle length is an average and the real moon wanders either
+        side of it. Worth knowing, not worth fixing.
+      </p>
+
+      <h2>Behaving like a widget, not a window</h2>
+      <p>
+        The hard part of a desktop widget isn't drawing it, it's getting it to
+        stop acting like an application. This one has no title bar, no entry in
+        the taskbar or the window switcher, and it's pinned to every workspace
+        so it doesn't vanish when you change desks. By default it sits
+        <em>below</em> your windows, so it's part of the desktop rather than
+        something in front of your work. There's an "Always on top" tick in the
+        menu if you'd rather have it the other way.
+      </p>
+      <p>
+        It's round, which means the window behind it has to be transparent, so
+        it asks the screen for a translucent visual and only uses it if the
+        desktop is actually compositing. The window is also locked square
+        &mdash; the aspect ratio is given to the window manager as a hint, so
+        you physically can't drag it into an oval, and anything between 110 and
+        900 pixels is allowed.
+      </p>
+
+      <h2>Where you put it is where it stays</h2>
+      <p>
+        Drag it with the left button. Let go within about fifty pixels of an
+        edge or a corner and it snaps there, leaving a small gap, and if you
+        drop it half off the screen it's pulled back on. Resizing is a mouse
+        wheel over the face, a drag on the corner grip, or the
+        <code>+</code> and <code>-</code> keys.
+      </p>
+      <p>
+        Resizing is where a naive version annoys you. A window grows down and
+        to the right from its top-left corner, so a clock parked in the
+        bottom-right corner of the screen walks off the edge as you make it
+        bigger. This one works out which half of the screen it's in first and
+        moves itself by the same amount it grew, so it expands towards the
+        middle of the screen and the corner it was tucked into stays tucked.
+        Then it re-snaps afterwards, in case the new size didn't land cleanly.
+      </p>
+      <p>
+        The screen it measures itself against is the monitor it's currently
+        sitting on, not the main one, so corners and snapping still mean
+        something on a second screen. Position, size, theme and the rest are
+        written to <code>~/.config/aclock/config.json</code>, half a second
+        after you stop fiddling rather than on every pixel of a drag.
+      </p>
+
+      <h2>Not waking up for nothing</h2>
+      <p>
+        A clock redrawing itself is the whole job, and the lazy way to do it is
+        a timer every so often, which either drifts off the second or burns
+        through battery checking whether anything changed. Instead each redraw
+        works out how long until the next one actually matters and sleeps
+        exactly that long: to the top of the next second with the second hand
+        showing, and to the top of the next <em>minute</em> when it isn't. Turn
+        seconds off and the clock stops waking up sixty times a minute to draw
+        a picture nobody can tell apart from the last one.
+      </p>
+
+      <h2>Running it</h2>
+      <p>
+        Python 3 and nothing to install &mdash; GTK 3, PyGObject and pycairo
+        are already on Linux Mint:
+      </p>
+      <pre><code>python3 aclock.py
+./install.sh      # once, to put it in the app menu</code></pre>
+      <p>
+        "Start at login" in the right-click menu writes the usual autostart
+        entry, and unticking it deletes the file again. There's also a
+        <code>--png</code> switch that draws the clock straight to an image
+        file rather than opening a window; the two screenshots at the top of
+        this page came out of it.
+      </p>
+      <p>
+        Built and used on Linux Mint with Cinnamon. The window hints it relies
+        on are ordinary X11 ones, so other desktops should behave, but Mint is
+        where it's actually been run.
+      </p>
+
+    </article>
+
+    <div class="project-foot">
+      <a href="/weatherornot">&larr; Weather Or Not</a>
+      <a href="/#projects">All projects &rarr;</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 hobochocolate</span>
+      <span>No frameworks, no trackers.</span>
+    </footer>
+
+  </div>
+</div>
+
+<script src="/kernels.js" defer></script>
+
+</body>
+</html>

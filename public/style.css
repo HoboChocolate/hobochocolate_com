@@ -687,6 +687,12 @@ footer{
   color:var(--ink-soft);
 }
 
+/* Life-size shots. A desktop widget's screenshot is only as wide as the
+   widget, so letting .shot stretch a 300px picture across a 34rem column
+   just blurs it. Cap the image and centre it in the figure instead. */
+.shots--life{ grid-template-columns:repeat(auto-fit, minmax(15rem, 21rem)); max-width:43rem; }
+.shots--life .shot img{ max-width:300px; margin-inline:auto; }
+
 /* ---------- a disclaimer that has to be seen ---------- */
 
 .disclaimer{
