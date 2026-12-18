@@ -152,6 +152,7 @@
           <span class="fn-tag">python &middot; gtk</span>
         </div>
         <p>A desktop clock that goes round once a day instead of twice, so the hand's position tells you how far through the day you are. Night is shaded across the top of the dial and tonight's moon is drawn on the face.</p>
+        <p class="fn-caught"><strong>Caught:</strong> the clock deliberately sits under every window, which makes it easy to forget it is running and start it again from the menu. That left two clocks on top of each other writing the same config file, and whichever one you quit last overwrote the other's saved position and size &mdash; so the clock kept turning up in the wrong corner. A second launch now finds the first through a lock file and lifts it above the windows for a few seconds instead of starting another. It checks that the process id in that file really is a clock before signalling it, because ids get reused and the signal it sends kills anything not expecting it.</p>
         <div class="fn-card__links">
           <a href="/aclock">what it does &rarr;</a>
           <a href="https://github.com/HoboChocolate/AClock">read the code &rarr;</a>

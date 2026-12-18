@@ -188,13 +188,42 @@
         a picture nobody can tell apart from the last one.
       </p>
 
+      <h2>Only ever one of it</h2>
+      <p>
+        Sitting under every window is the whole point, and it is also the
+        trap: you can't see the clock, so you assume it isn't running and
+        start it again from the menu. For a while that is exactly what
+        happened, and two clocks ended up stacked on the same spot. The real
+        damage was quieter than the duplicate &mdash; both of them were
+        writing the same <code>config.json</code>, so whichever one you
+        quit last saved its own position over the other's, and the clock
+        kept reappearing somewhere you hadn't left it.
+      </p>
+      <p>
+        So a launch now takes a lock before it draws anything. If another
+        clock already holds that lock, the new one doesn't open a window at
+        all; it signals the running clock, which rises above the windows for
+        four seconds so you can see where it is, and then drops back under
+        them. Clicking the menu entry therefore means "show me the clock"
+        whether or not one is already going.
+      </p>
+      <p>
+        One wrinkle worth the extra few lines. The lock file holds the
+        process id of the clock that owns it, and the signal used to wake
+        that clock is <code>SIGUSR1</code>, whose default behaviour in any
+        program not expecting it is to die. Process ids get handed out
+        again after a process ends, so a stale number in that file could
+        have aimed the signal at some unrelated program. The id is checked
+        against the running process before anything is sent.
+      </p>
       <h2>Running it</h2>
       <p>
         Python 3 and nothing to install &mdash; GTK 3, PyGObject and pycairo
         are already on Linux Mint:
       </p>
       <pre><code>python3 aclock.py
-./install.sh      # once, to put it in the app menu</code></pre>
+./install.sh                # once, to put it in the app menu
+./install.sh --uninstall    # take it back out again</code></pre>
       <p>
         "Start at login" in the right-click menu writes the usual autostart
         entry, and unticking it deletes the file again. There's also a
